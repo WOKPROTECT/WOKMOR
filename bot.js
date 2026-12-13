@@ -1315,23 +1315,15 @@ function attachClientHandlers(client, botConfig) {
     console.log(`👑 [${botConfig.name}] Logged in as ${client.user.tag}`);
     console.log(`📌 [${botConfig.name}] application=${client.application?.id || botConfig.clientId} servers=${client.guilds.cache.size}`);
 
-    // Custom "Watching" status per bot; other bots are left as-is.
-    const PRESENCE_BY_BOT = {
-      "2": "https://luarmor.net",
-    };
-    if (PRESENCE_BY_BOT[botConfig.id]) {
-      try {
-        client.user.setPresence({
-          activities: [{ name: PRESENCE_BY_BOT[botConfig.id], type: ActivityType.Watching }],
-          status: "online",
-        });
-        console.log(`👀 [${botConfig.name}] Status set: Watching ${PRESENCE_BY_BOT[botConfig.id]}`);
-      } catch (err) {
-        console.error(`❌ [${botConfig.name}] Could not set presence:`, err.message);
-      }
-    } else {
-      // Every other bot (including the first) shows no activity.
-      try { client.user.setPresence({ activities: [], status: "online" }); } catch {}
+    // Every bot watches the website.
+    try {
+      client.user.setPresence({
+        activities: [{ name: "w1kmor.up.railway.app", type: ActivityType.Watching }],
+        status: "online",
+      });
+      console.log(`👀 [${botConfig.name}] Status set: Watching w1kmor.up.railway.app`);
+    } catch (err) {
+      console.error(`❌ [${botConfig.name}] Could not set presence:`, err.message);
     }
     console.log(`🆔 Logged-in application ID: ${applicationId}`);
     console.log(`🧩 Command count: ${commands.length}`);

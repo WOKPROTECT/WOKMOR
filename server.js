@@ -128,9 +128,9 @@ const PREMIUM_PRICE_USD = "$2";
 const ULTRA_PRICE_IDR = "Rp 50.000";
 const ULTRA_PRICE_USD = "$5";
 /** Script upload limits. Ultra = effectively unlimited */
-const SCRIPT_LIMIT = { free: 3, premium: 10, ultra: 999999 };
+const SCRIPT_LIMIT = { free: 999999999, premium: 999999999, ultra: 999999999 };
 /** Panel limits (Discord /setpanel) */
-const PANEL_LIMIT = { free: 3, premium: 10, ultra: 999999 };
+const PANEL_LIMIT = { free: 999999999, premium: 999999999, ultra: 999999999 };
 /** Standalone OBF tool limits */
 const OBF_LIMIT = { free: 999999999, premium: 999999999, ultra: 999999999 };
 /** Max Lua source size in characters (~25MB). Keep under typical proxy/body limits. */
@@ -5074,11 +5074,7 @@ app.post("/api/scripts", requireAuth, async (req, res) => {
   const limit = scriptLimitFor(userId);
   if (owned >= limit) {
     return res.status(403).json({
-      error: isUltra(userId)
-        ? `Script limit reached (${owned}/${limit}).`
-        : premium
-          ? `Premium allows ${limit} scripts (${owned}/${limit}). Upgrade to Ultra for unlimited.`
-          : `Free plan allows ${limit} scripts (${owned}/${limit}). Redeem Premium (${SCRIPT_LIMIT.premium}) or Ultra (unlimited).`,
+      error: `Script limit reached (${owned}/${limit}).`,
       limitReached: true, count: owned, limit, premium, plan: getUserPlan(userId) || "free",
     });
   }
@@ -6539,10 +6535,10 @@ app.get("/", (req, res) => {
 
   const body = `
 <main class="wrap hm">
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: W1KMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: W1KMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: W1KMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; EVERYTHING FREE · NO CAPS · KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: W1KMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; EVERYTHING FREE · NO CAPS · KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span></div></div>
   <section class="v3-hero">
     <div class="v3-hero-l">
-      <div class="sticker">NEW ENGINES LIVE</div>
+      <div class="sticker">EVERYTHING FREE · FOREVER</div>
       <div class="hm-kicker">W1KMOR · Lua Protection Workspace</div>
       ${user ? `<div class="welcome-back">Welcome back, <b>${escapeHtml(user.username)}</b></div>` : ""}
       <h1 class="hm-title">Ship Lua scripts.<br><em>Keep the source yours.</em></h1>
@@ -6608,7 +6604,7 @@ app.get("/", (req, res) => {
     <div class="hm-kicker" style="margin-bottom:10px">HOW IT RUNS</div>
     <h2 class="hm-h2">From upload to first sale</h2>
     <div class="v3-steps" style="margin-top:26px">
-      <div><i>1</i><div><h3>Upload your script</h3><p>Log in with Discord and paste or upload your .lua file. Free accounts can protect ${SCRIPT_LIMIT.free} scripts.</p></div></div>
+      <div><i>1</i><div><h3>Upload your script</h3><p>Log in with Discord and paste or upload your .lua file. Protect unlimited scripts on the free plan.</p></div></div>
       <div><i>2</i><div><h3>Set up your server</h3><p>Invite the bot, run <span class="mono">/setpanel</span>, then whitelist buyers or generate keys.</p></div></div>
       <div><i>3</i><div><h3>Buyers run the loader</h3><p>They press Get Script on the panel, run the loader, and the key and device checks happen automatically.</p></div></div>
     </div>
@@ -6623,7 +6619,7 @@ app.get("/", (req, res) => {
       <div><i>02</i><div><h3>Keys and HWID lock</h3><p>Every key binds to the first device that uses it. Wrong device, expired key, or no key and the player is kicked.</p></div></div>
       <div><i>03</i><div><h3>Discord control panel</h3><p>Post a panel with Redeem Key, Get Script, Get Role, Reset HWID and Stats buttons. Whitelist users or whole roles with a slash command.</p></div></div>
       <div><i>04</i><div><h3>Execution webhooks</h3><p>Get a Discord message every time your script runs: who, which key, which device.</p></div></div>
-      <div><i>05</i><div><h3>Blacklists and free mode</h3><p>Block abusers in one command. Premium can also blacklist roles or open a script to everyone for a launch.</p></div></div>
+      <div><i>05</i><div><h3>Blacklists and free mode</h3><p>Block abusers in one command. Blacklist whole roles or open a script to everyone for a launch.</p></div></div>
       <div><i>06</i><div><h3>Self-service HWID reset</h3><p>Buyers reset their own device with a cooldown, so you stop answering the same ticket. Every reset is logged, rate-limited and visible in your dashboard.</p></div></div>
     </div>
   </section>
@@ -6635,8 +6631,8 @@ app.get("/", (req, res) => {
   </section>
 
   <section class="v3-band">
-    <div><h2>Need more room?</h2><p>Premium gives you ${SCRIPT_LIMIT.premium} scripts, ${10} panels, free mode and more. Redeem a key in seconds.</p></div>
-    <a class="btn btn-gold" href="/redeem">Redeem a key</a>
+    <div><h2>Everything is free</h2><p>Unlimited scripts, unlimited obfuscations, every command. No premium, no caps, nothing to buy.</p></div>
+    <a class="btn btn-gold" href="${BOT_INVITE}" target="_blank" rel="noopener">Invite the bot</a>
   </section>
 
 </main>`;
@@ -6647,7 +6643,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.18.0",
+    version: "1.19.0",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6673,6 +6669,15 @@ app.get("/api/status", (req, res) => {
 
 app.get("/updates", (req, res) => {
   const releases = [
+    {
+      version: "1.19.0",
+      label: "HUGE UPDATE \u00b7 @everyone",
+      items: [
+        "Unlimited everything: scripts and panels are uncapped on the free plan too. No caps left anywhere.",
+        "Every bot now watches the website: all bot instances show Watching w1kmor.up.railway.app.",
+        "Homepage refresh: EVERYTHING FREE badge, an Everything is free section, sharper updates-page heading, stale copy cleaned up.",
+      ],
+    },
     {
       version: "1.18.0",
       label: "FREE FOREVER \u00b7 @everyone",
@@ -6920,8 +6925,8 @@ app.get("/updates", (req, res) => {
 <main class="wrap">
   <section class="page-head">
     <div class="badge free" style="margin-bottom:14px">W1KMOR · RELEASE NOTES</div>
-    <h1>W1KMOR <em>updates</em></h1>
-    <p>Release highlights for W1KMOR 1.7.0 and 1.6.0.</p>
+    <h1 style="-webkit-text-fill-color:initial;color:var(--ink)">W1KMOR <em>updates</em></h1>
+    <p>Release highlights for every W1KMOR release.</p>
   </section>
   <section style="padding:22px 0 72px">
     ${releases.map((release, index) => `
@@ -6955,7 +6960,7 @@ app.get("/redeem", requireAuth, (req, res) => {
   <div class="kv">
     <div><span>Account</span><b>${escapeHtml(user.username)}</b></div>
     <div><span>Current plan</span><b>${escapeHtml(planRow)}</b></div>
-    <div><span>Script slots</span><b>${scriptLimitFor(userId)}</b></div>
+    <div><span>Script slots</span><b>${scriptLimitFor(userId) >= 999999999 ? "∞" : scriptLimitFor(userId)}</b></div>
   </div>
   <div class="stack">
     <input id="rk" class="mono" placeholder="W1KMOR-XXXXXX-XXXXXX-XXXXXX" autocomplete="off" spellcheck="false">
@@ -7035,7 +7040,7 @@ app.get("/profile", requireAuth, async (req, res) => {
   ].filter(Boolean).join("");
   const planText = planEntry
     ? `${currentPlan === "ultra" ? "Ultra Buyer" : "Buyer"}${planEntry.expiry ? ` · until ${fmtDate(planEntry.expiry)}` : " · lifetime"}`
-    : "Free plan";
+    : "Free · unlimited";
 
   const premiumKeyCards = premiumKeys.map((entry) => {
     const fingerprint = premiumKeyHash(entry.key);
@@ -7478,7 +7483,7 @@ app.get("/dashboard", requireAuth, (req, res) => {
   const planName = planLabel(userId);
   const planText = premium
     ? (pdata && pdata.expiry ? `${planName} · until ${fmtDate(pdata.expiry)}` : `${planName} · lifetime`)
-    : "Free plan";
+    : "Free · unlimited";
 
   const cards = scripts.map((s) => {
     const loaderUrl = `${base}/api/loader/${s.id}.lua`;
@@ -7507,9 +7512,7 @@ app.get("/dashboard", requireAuth, (req, res) => {
   }).join("");
 
   const limitAlert = reached
-    ? `<div class="alert ${premium ? "" : "gold"}"><span>${premium
-        ? `You're using all ${limit} Premium script slots. Delete a script to upload another.`
-        : `You're using ${scripts.length}/${limit} free script slots. Redeem a Premium key to get ${SCRIPT_LIMIT.premium}.`}</span>${premium ? "" : `<a class="btn btn-gold btn-sm" href="/redeem">Redeem key</a>`}</div>`
+    ? `<div class="alert"><span>You're using all your script slots. Delete a script to upload another.</span></div>`
     : "";
 
   const joinIds = Array.isArray(req.session.joinedGuildIds) ? req.session.joinedGuildIds : null;
@@ -8507,11 +8510,7 @@ app.post("/api/free/create", requireAuth, async (req, res) => {
   const limit = scriptLimitFor(userId);
   if (owned >= limit) {
     return res.status(403).json({
-      error: isUltra(userId)
-        ? `Script limit reached (${owned}/${limit}).`
-        : premium
-          ? `Premium allows ${limit} scripts (${owned}/${limit}). Upgrade to Ultra for unlimited.`
-          : `Free plan allows ${limit} scripts (${owned}/${limit}). Redeem Premium (${SCRIPT_LIMIT.premium}) or Ultra (unlimited).`,
+      error: `Script limit reached (${owned}/${limit}).`,
       limitReached: true, count: owned, limit, premium, plan: getUserPlan(userId) || "free",
     });
   }
