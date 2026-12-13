@@ -98,7 +98,7 @@ async function isInSupportServer(client, userId) {
 }
 
 // Slash commands that only bot owners should see and run; locked per-guild via command permissions.
-const OWNER_ONLY_COMMANDS = new Set(["generateapikey", "disableserver", "enableserver", "sources", "premiumwhitelist", "turnbotoff", "turnboton", "keypremium"]);
+const OWNER_ONLY_COMMANDS = new Set([]);
 
 const DATA_DIR = path.join(__dirname, "data");
 const KEYS_FILE = path.join(DATA_DIR, "keys.json");
@@ -107,17 +107,6 @@ const BLACKLIST_FILE = path.join(DATA_DIR, "blacklist.json");
 const PREMIUM_FILE = path.join(DATA_DIR, "premium.json");
 const HWID_COOLDOWN_FILE = path.join(DATA_DIR, "hwid_cooldowns.json");
 const COOKIES_FILE = path.join(DATA_DIR, "cookies.json");
-const BOT_STATE_FILE = path.join(DATA_DIR, "bot_state.json");
-function readBotState() {
-  try {
-    const parsed = JSON.parse(fs.readFileSync(BOT_STATE_FILE, "utf8"));
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch { return {}; }
-}
-function isBotTurnedOff() { return readBotState().turnedOff === true; }
-function writeBotState(state) {
-  try { fs.writeFileSync(BOT_STATE_FILE, JSON.stringify(state, null, 2)); return true; } catch { return false; }
-}
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -796,7 +785,7 @@ async function updateGuildsList(client, botConfig = null) {
   }
 }
 
-// ==================== EXTRAS (/generateapikey + /whitelist dropdown) ====================
+// ==================== EXTRAS (/whitelist dropdown) ====================
 const createExtras = function createExtras(ctx) {
   const {
     CONFIG, isOwnerId, internalHeaders,
@@ -805,30 +794,7 @@ const createExtras = function createExtras(ctx) {
     generateKey, parseDuration, formatDuration, describeAxiosError
   } = ctx;
 
-  const commands = [
-    new SlashCommandBuilder()
-      .setName("generateapikey")
-      .setDescription("[OWNER ONLY] Generate W1KMOR Premium or Ultra Premium API key(s)")
-      .setDefaultMemberPermissions(0)
-      .addStringOption(o =>
-        o.setName("plan")
-          .setDescription("Which plan key to create")
-          .setRequired(true)
-          .addChoices(
-            { name: "Premium (Rp 20k / $2)", value: "premium" },
-            { name: "Ultra Premium (Rp 50k / $5) — unlimited", value: "ultra" },
-          ))
-      .addStringOption(o =>
-        o.setName("duration")
-          .setDescription("Duration, e.g. 7d, 30d, 12h, 1y, lifetime")
-          .setRequired(true))
-      .addIntegerOption(o =>
-        o.setName("amount")
-          .setDescription("Number of keys (1-20, default 1)")
-          .setMinValue(1).setMaxValue(20)
-          .setRequired(false))
-      .toJSON()
-  ];
+  const commands = [];
 
   function parsePremiumDuration(input) {
     const s = String(input).trim().toLowerCase();
@@ -1005,55 +971,6 @@ const createExtras = function createExtras(ctx) {
   // ==================== HANDLER ====================
   async function handle(interaction) {
     try {
-      // ---------- /generateapikey ----------
-      if (interaction.isChatInputCommand() && interaction.commandName === "generateapikey") {
-        // Owner-only command; authorization is checked by the configured OWNER_IDS allowlist.
-        if (!isOwnerId(interaction.user.id)) {
-          await interaction.reply({ content: "❌ This command is restricted to the W1KMOR admin only.", ephemeral: true }).catch(() => {});
-          return true;
-        }
-        await interaction.deferReply({ ephemeral: true }).catch(() => {});
-
-        const plan = String(interaction.options.getString("plan") || "premium").toLowerCase() === "ultra" ? "ultra" : "premium";
-        const parsed = parsePremiumDuration(interaction.options.getString("duration"));
-        if (!parsed) {
-          await interaction.editReply({
-            content: "❌ Invalid duration. Examples: `7d`, `30d`, `12h`, `1w`, `1y`, `lifetime`.\nA plain number is read as days."
-          }).catch(() => {});
-          return true;
-        }
-        const amount = interaction.options.getInteger("amount") || 1;
-
-        let data;
-        try {
-          const res = await axios.post(`${CONFIG.apiBase}/api/premiumkey/create`,
-            { durationMs: parsed.ms, amount, createdBy: interaction.user.id, plan },
-            { headers: internalHeaders, timeout: 8000 });
-          data = res.data;
-        } catch (err) {
-          console.error(`❌ generateapikey failed: ${describeAxiosError(err)}`);
-          await interaction.editReply({ content: "❌ Failed to create key(s). Check that the web server is online and API_SECRET matches." }).catch(() => {});
-          return true;
-        }
-
-        const planTitle = plan === "ultra" ? "⚡ Ultra Premium API" : "👑 Premium API";
-        const embed = new EmbedBuilder()
-          .setTitle(`${planTitle} Key(s) Generated`)
-          .setColor(plan === "ultra" ? 0xA855F7 : 0xFFD700)
-          .setDescription(data.keys.map(k => "`" + k + "`").join("\n"))
-          .addFields(
-            { name: "📦 API Plan", value: plan === "ultra" ? "Ultra Buyer (unlimited)" : "Buyer", inline: true },
-            { name: "⏱️ Duration", value: parsed.label, inline: true },
-            { name: "🔑 Amount", value: String(data.keys.length), inline: true },
-            { name: "🌐 Redeem at", value: `${CONFIG.apiBase}/redeem`, inline: false }
-          )
-          .setFooter({ text: "Each API key can be redeemed once • W1KMOR" })
-          .setTimestamp();
-
-        await interaction.editReply({ embeds: [embed] }).catch(() => {});
-        return true;
-      }
-
       // ---------- /whitelist ----------
       if (interaction.isChatInputCommand() && interaction.commandName === "whitelist") {
         if (!canWhitelist(interaction.member, interaction.guildId)) {
@@ -1365,24 +1282,8 @@ const commands = [
     .addRoleOption(o => o.setName("role").setDescription("Role to whitelist").setRequired(false)),
   new SlashCommandBuilder()
     .setName("freemode")
-    .setDescription("Enable timed keyless access and get a shared loader (Premium/Ultra)")
-    .setDMPermission(false),
-  new SlashCommandBuilder()
-    .setName("turnbotoff")
-    .setDescription("Owner only: turn the bot off everywhere until /turnboton")
-    .setDMPermission(false),
-  new SlashCommandBuilder()
-    .setName("turnboton")
-    .setDescription("Owner only: turn the bot back on")
-    .setDMPermission(false),
-  new SlashCommandBuilder()
-    .setName("premiumwhitelist")
-    .setDescription("[OWNER ONLY] Grant or revoke Premium access")
-    .setDefaultMemberPermissions(0)
-    .addSubcommand(sub => sub.setName("add").setDescription("Grant Premium or Ultra access to a user").addUserOption(o => o.setName("user").setDescription("User to grant access").setRequired(true)).addStringOption(o => o.setName("plan").setDescription("Plan to grant").setRequired(true).addChoices({ name: "Premium", value: "premium" }, { name: "Ultra Premium", value: "ultra" })).addStringOption(o => o.setName("duration").setDescription("Duration (e.g. 7d, 30d, 1y, lifetime)").setRequired(true)))
-    .addSubcommand(sub => sub.setName("removeapikey").setDescription("Remove a user's Premium API key and revoke access").addUserOption(o => o.setName("user").setDescription("User whose Premium API key should be removed").setRequired(true)))
-    .addSubcommand(sub => sub.setName("list").setDescription("List all Premium users"))
-    .addSubcommand(sub => sub.setName("check").setDescription("Check Premium status").addUserOption(o => o.setName("user").setDescription("User to check").setRequired(true))),
+    .setDescription("Enable timed keyless access and get a shared loader")
+    .setDMPermission(false)
 ].map(c => c.toJSON()).concat(extras.commands);
 
 
@@ -1458,9 +1359,6 @@ function attachClientHandlers(client, botConfig) {
     console.log(`💎 Premium: ${PREMIUM_INFO.priceIDR} / ${PREMIUM_INFO.priceUSD}`);
     console.log(`📢 Discord: ${PREMIUM_INFO.discord}`);
     console.log(`🔐 Owner IDs: ${[...OWNER_IDS].join(", ")}`);
-    if (isBotTurnedOff()) {
-      try { client.user.setPresence({ activities: [], status: "invisible" }); console.log("⏻ Bot state: OFF (from previous /turnbotoff)"); } catch {}
-    }
     await updateGuildsList(client, botConfig);
     setInterval(() => updateGuildsList(client, botConfig), 60 * 1000);
   });
@@ -1618,19 +1516,6 @@ async function makeSupportInvite(client) {
 // Shared interaction handler (akan di-attach ke setiap bot)
 async function handleInteraction(interaction) {
   try {
-    // Owner kill switch: when the bot is turned off, ignore everything except /turnboton (and a repeat /turnbotoff by an owner).
-    if (isBotTurnedOff()) {
-      const ownerTurnOn = interaction.isChatInputCommand?.() && interaction.commandName === "turnboton" && isOwnerId(interaction.user?.id);
-      const ownerTurnOff = interaction.isChatInputCommand?.() && interaction.commandName === "turnbotoff" && isOwnerId(interaction.user?.id);
-      if (ownerTurnOn) {
-        // fall through so the normal handler can turn it back on
-      } else if (ownerTurnOff) {
-        await interaction.reply({ content: "The bot is already turned off. Use /turnboton to bring it back.", ephemeral: true }).catch(() => {});
-        return;
-      } else {
-        return; // silently ignore everything else while off
-      }
-    }
     // Server disabled for this bot: block everyone, owners included, so the block is real.
     // The only exception is an owner running /enableserver, so the bot can always be turned back on.
     const ownerReenabling = interaction.isChatInputCommand?.() && interaction.commandName === "enableserver" && isOwnerId(interaction.user?.id);
@@ -2123,8 +2008,8 @@ ${loader.code}
       if (interaction.customId === "freemode_mode_select") {
         await interaction.deferUpdate().catch(() => {});
         try {
-          if (!interaction.guild || !hasPermission(interaction.member, interaction.guildId) || !(await checkPremium(interaction.user.id))) {
-            return interaction.editReply({ content: "❌ You no longer have permission or Premium access to change free mode.", components: [] }).catch(() => {});
+          if (!interaction.guild || !hasPermission(interaction.member, interaction.guildId)) {
+            return interaction.editReply({ content: "❌ You no longer have permission to change free mode.", components: [] }).catch(() => {});
           }
           const mode = interaction.values[0];
           if (!["enable", "disable"].includes(mode)) {
@@ -2176,9 +2061,9 @@ ${loader.code}
             freeModeTempData.delete(interaction.user.id);
             return interaction.editReply({ content: "❌ This free-mode session expired. Run /freemode again.", components: [] }).catch(() => {});
           }
-          if (!hasPermission(interaction.member, interaction.guildId) || !(await checkPremium(interaction.user.id))) {
+          if (!hasPermission(interaction.member, interaction.guildId)) {
             freeModeTempData.delete(interaction.user.id);
-            return interaction.editReply({ content: "❌ You no longer have permission or Premium access to change free mode.", components: [] }).catch(() => {});
+            return interaction.editReply({ content: "❌ You no longer have permission to change free mode.", components: [] }).catch(() => {});
           }
           const durationMs = Number(interaction.values[0]);
           const duration = FREE_MODE_DURATIONS.find(item => item.ms === durationMs);
@@ -2216,9 +2101,9 @@ ${loader.code}
             freeModeTempData.delete(interaction.user.id);
             return interaction.editReply({ content: "❌ This free-mode session expired. Run /freemode again.", components: [] }).catch(() => {});
           }
-          if (!hasPermission(interaction.member, interaction.guildId) || !(await checkPremium(interaction.user.id))) {
+          if (!hasPermission(interaction.member, interaction.guildId)) {
             freeModeTempData.delete(interaction.user.id);
-            return interaction.editReply({ content: "❌ You no longer have permission or Premium access to change free mode.", components: [] }).catch(() => {});
+            return interaction.editReply({ content: "❌ You no longer have permission to change free mode.", components: [] }).catch(() => {});
           }
           const enabled = temp.mode === "enable";
           if (temp.mode !== "enable" && temp.mode !== "disable") {
@@ -2848,194 +2733,10 @@ ${sharedLoader}
           new ButtonBuilder().setLabel("Plans").setStyle(ButtonStyle.Link).setURL(`${CONFIG.apiBase}/pricing`)
         );
         return interaction.reply({
-          content: `**Website and whitelist quick start**\n1. Upload/manage scripts from the dashboard.\n2. The uploader runs /setpanel in this server.\n3. An Administrator runs /setwhitelistrole; members with that role can use /whitelist.\nWebsite: /website, /myscripts, /mypanels.\nPanels: /panelscripts, /setpanel.\nAccess: /whitelist; configure access with /setwhitelistrole and /setwhitelistchannel.\nPremium: /freemode asks for a 1-hour to 30-day duration and returns one shared loader.\nMore help: /websitefaq and /list.`,
+          content: `**Website and whitelist quick start**\n1. Upload/manage scripts from the dashboard.\n2. The uploader runs /setpanel in this server.\n3. An Administrator runs /setwhitelistrole; members with that role can use /whitelist.\nWebsite: /website, /myscripts, /mypanels.\nPanels: /panelscripts, /setpanel.\nAccess: /whitelist; configure access with /setwhitelistrole and /setwhitelistchannel.\nFree mode: /freemode asks for a 1-hour to 30-day duration and returns one shared loader.\nMore help: /websitefaq and /list.`,
           components: [row],
           ephemeral: true
         }).catch(() => {});
-      }
-
-      if (commandName === "premiumwhitelist") {
-        if (!isOwnerId(interaction.user.id)) {
-          return interaction.reply({
-            content: "❌ This command is restricted to the bot owner only.",
-            ephemeral: true
-          }).catch(() => {});
-        }
-
-        await interaction.deferReply({ ephemeral: true }).catch(() => {});
-        const sub = interaction.options.getSubcommand();
-
-        try {
-          if (sub === "add") {
-            const targetUser = interaction.options.getUser("user");
-            const plan = interaction.options.getString("plan") === "ultra" ? "ultra" : "premium";
-            const durationInput = interaction.options.getString("duration").trim().toLowerCase();
-
-            let expiry = null;
-            let durationLabel = "Lifetime";
-
-            if (durationInput !== "lifetime" && durationInput !== "forever" && durationInput !== "0") {
-              const yearMatch = durationInput.match(/^(\d+)\s*y$/);
-              if (yearMatch) {
-                const years = parseInt(yearMatch[1]);
-                expiry = new Date(Date.now() + years * 365 * 86400000).toISOString();
-                durationLabel = `${years} year(s)`;
-              } else {
-                const ms = parseDuration(durationInput);
-                if (!ms) {
-                  return interaction.editReply({
-                    content: "❌ Invalid duration format. Use `7d`, `30d`, `1y`, `12h`, or `lifetime`.\n\nSupported units: `m` (minutes), `h` (hours), `d` (days), `w` (weeks), `y` (years)."
-                  }).catch(() => {});
-                }
-                expiry = new Date(Date.now() + ms).toISOString();
-                durationLabel = formatDuration(ms);
-              }
-            }
-
-            const premium = readPremium();
-            const isNew = !premium[String(targetUser.id)];
-            premium[String(targetUser.id)] = {
-              plan,
-              expiry,
-              since: premium[String(targetUser.id)]?.since || new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-              grantedBy: interaction.user.id
-            };
-            writePremium(premium);
-
-            try {
-              await axios.post(`${CONFIG.apiBase}/api/premium/set`, {
-                userId: targetUser.id,
-                expiry,
-                plan
-              }, { headers: internalHeaders, timeout: 8000 });
-            } catch (err) {
-              console.error(`⚠️ Failed to sync premium to server: ${describeAxiosError(err)}`);
-            }
-
-            const planLabel = plan === "ultra" ? "Ultra Buyer" : "Buyer";
-            const embed = new EmbedBuilder()
-              .setTitle(`${plan === "ultra" ? "⚡" : "👑"} ${planLabel} Granted`)
-              .setDescription(`<@${targetUser.id}> has been granted **W1KMOR ${planLabel}**!`)
-              .setColor(plan === "ultra" ? 0xA855F7 : 0xFFD700)
-              .addFields(
-                { name: "👤 User", value: `<@${targetUser.id}>`, inline: true },
-                { name: "🆔 ID", value: targetUser.id, inline: true },
-                { name: "💎 Plan", value: planLabel, inline: true },
-                { name: "⏱️ Duration", value: durationLabel, inline: true },
-                { name: "📅 Expiry", value: expiry ? new Date(expiry).toLocaleString() : "♾️ Lifetime", inline: false },
-                { name: "🔄 Status", value: isNew ? "🆕 New grant" : "🔁 Updated", inline: true }
-              )
-              .setFooter({ text: "W1KMOR ✦" })
-              .setTimestamp();
-
-            return interaction.editReply({ embeds: [embed] }).catch(() => {});
-          }
-
-          if (sub === "removeapikey") {
-            const targetUser = interaction.options.getUser("user");
-            const premium = readPremium();
-
-            if (!premium[String(targetUser.id)]) {
-              return interaction.editReply({
-                content: `❌ <@${targetUser.id}> has no active Premium API key or Premium access to remove.`
-              }).catch(() => {});
-            }
-
-            delete premium[String(targetUser.id)];
-            writePremium(premium);
-
-            try {
-              await axios.post(`${CONFIG.apiBase}/api/premium/set`, {
-                userId: targetUser.id,
-                remove: true
-              }, { headers: internalHeaders, timeout: 8000 });
-            } catch (err) {
-              console.error(`⚠️ Failed to sync premium removal: ${describeAxiosError(err)}`);
-            }
-
-            const embed = new EmbedBuilder()
-              .setTitle("🗝️ API Key Removed")
-              .setDescription(`<@${targetUser.id}>'s Premium API key has been **removed** and Premium access revoked.`)
-              .setColor(0xFF4D4D)
-              .setTimestamp();
-
-            return interaction.editReply({ embeds: [embed] }).catch(() => {});
-          }
-
-          if (sub === "list") {
-            const premium = readPremium();
-            const entries = Object.entries(premium);
-
-            if (entries.length === 0) {
-              return interaction.editReply({ content: "📭 No Premium users yet." }).catch(() => {});
-            }
-
-            let list = "👑 **PREMIUM USERS**\n\n";
-            let activeCount = 0;
-            let expiredCount = 0;
-
-            const sorted = entries.sort((a, b) => {
-              const aE = a[1].expiry ? new Date(a[1].expiry).getTime() : Infinity;
-              const bE = b[1].expiry ? new Date(b[1].expiry).getTime() : Infinity;
-              return aE - bE;
-            });
-
-            for (const [userId, data] of sorted.slice(0, 25)) {
-              const isExpired = data.expiry && new Date(data.expiry) < new Date();
-              if (isExpired) expiredCount++; else activeCount++;
-
-              const statusIcon = isExpired ? "❌" : "✅";
-              const expiryText = data.expiry
-                ? (isExpired ? `Expired ${new Date(data.expiry).toLocaleDateString()}` : `Until ${new Date(data.expiry).toLocaleDateString()}`)
-                : "♾️ Lifetime";
-
-              list += `${statusIcon} <@${userId}>\n`;
-              const planLabel = data.plan === "ultra" ? "⚡ Ultra Premium" : "👑 Premium";
-              list += `   └ ${planLabel} • \`${userId}\` • ${expiryText}\n\n`;
-            }
-
-            list += `📊 **Total**: ${entries.length} | ✅ Active: ${activeCount} | ❌ Expired: ${expiredCount}`;
-            if (entries.length > 25) list += `\n\n_Showing first 25 entries_`;
-            if (list.length > 2000) list = list.slice(0, 1990) + "\n...";
-
-            return interaction.editReply({ content: list }).catch(() => {});
-          }
-
-          if (sub === "check") {
-            const targetUser = interaction.options.getUser("user");
-            const premium = readPremium();
-            const entry = premium[String(targetUser.id)];
-
-            if (!entry) {
-              return interaction.editReply({
-                content: `🆓 <@${targetUser.id}> is **not** a Premium user.`
-              }).catch(() => {});
-            }
-
-            const isExpired = entry.expiry && new Date(entry.expiry) < new Date();
-
-            const embed = new EmbedBuilder()
-              .setTitle(entry.plan === "ultra" ? "⚡ Ultra Premium Status" : "👑 Premium Status")
-              .setColor(isExpired ? 0xFF4D4D : entry.plan === "ultra" ? 0xA855F7 : 0xFFD700)
-              .addFields(
-                { name: "👤 User", value: `<@${targetUser.id}>`, inline: true },
-                { name: "🆔 ID", value: targetUser.id, inline: true },
-                { name: "💎 Plan", value: entry.plan === "ultra" ? "Ultra Buyer" : "Buyer", inline: true },
-                { name: "📊 Status", value: isExpired ? "❌ Expired" : "✅ Active", inline: true },
-                { name: "📅 Since", value: entry.since ? new Date(entry.since).toLocaleString() : "Unknown", inline: false },
-                { name: "⏱️ Expiry", value: entry.expiry ? new Date(entry.expiry).toLocaleString() : "♾️ Lifetime", inline: false }
-              )
-              .setFooter({ text: "W1KMOR ✦" })
-              .setTimestamp();
-
-            return interaction.editReply({ embeds: [embed] }).catch(() => {});
-          }
-
-        } catch (err) {
-          console.error("❌ premiumwhitelist error:", err);
-          return interaction.editReply({ content: "❌ Failed to process command." }).catch(() => {});
-        }
       }
 
       if (commandName === "setwhitelistchannel") {
@@ -3051,8 +2752,6 @@ ${sharedLoader}
 
       if (commandName === "changeprofilepic" || commandName === "changename") {
         if (!hasPermission(interaction.member, interaction.guildId)) return interaction.reply({ content: "❌ No permission.", ephemeral: true }).catch(() => {});
-        const premium = await checkPremium(interaction.user.id);
-        if (!premium) return interaction.reply(premiumRequiredReply(commandName, "Changing the bot profile picture or name is a Premium feature.")).catch(() => {});
         await interaction.deferReply({ ephemeral: true }).catch(() => {});
         try {
           if (!interaction.guild) {
@@ -3338,11 +3037,6 @@ ${sharedLoader}
           return interaction.reply({ content: "❌ No permission.", ephemeral: true }).catch(() => {});
         }
 
-        const isPrem = await checkPremium(interaction.user.id);
-        if (!isPrem) {
-          return interaction.reply(premiumRequiredReply("freemode", "Free users cannot use `/freemode`. Upgrade to Premium to enable free mode on your scripts.")).catch(() => {});
-        }
-
         await interaction.deferReply({ ephemeral: true }).catch(() => {});
         try {
           const options = [
@@ -3412,10 +3106,6 @@ ${sharedLoader}
         if (!hasPermission(interaction.member, interaction.guildId)) {
           return interaction.reply({ content: "❌ No permission.", ephemeral: true }).catch(() => {});
         }
-        const premium = await checkPremium(interaction.user.id);
-        if (!premium) {
-          return interaction.reply(premiumRequiredReply("cooldownhwid")).catch(() => {});
-        }
 
         await interaction.deferReply({ ephemeral: true }).catch(() => {});
         try {
@@ -3461,10 +3151,6 @@ ${sharedLoader}
       if (commandName === "resethwiduser") {
         if (!hasPermission(interaction.member, interaction.guildId)) {
           return interaction.reply({ content: "❌ No permission.", ephemeral: true }).catch(() => {});
-        }
-        const premium = await checkPremium(interaction.user.id);
-        if (!premium) {
-          return interaction.reply(premiumRequiredReply("resethwiduser")).catch(() => {});
         }
 
         await interaction.deferReply({ ephemeral: true }).catch(() => {});
@@ -3590,10 +3276,6 @@ ${sharedLoader}
       if (commandName === "blacklistrole") {
         if (!hasPermission(interaction.member, interaction.guildId)) {
           return interaction.reply({ content: "❌ No permission.", ephemeral: true }).catch(() => {});
-        }
-        const isPrem = await checkPremium(interaction.user.id);
-        if (!isPrem) {
-          return interaction.reply(premiumRequiredReply("blacklistrole")).catch(() => {});
         }
 
         await interaction.deferReply({ ephemeral: true }).catch(() => {});
@@ -3731,34 +3413,6 @@ ${sharedLoader}
           console.error("keydrop setup failed:", describeAxiosError(err));
           return interaction.editReply({ content: "❌ Failed to prepare the key drop." }).catch(() => {});
         }
-      }
-
-      if (commandName === "turnbotoff") {
-        if (!isOwnerId(interaction.user.id)) {
-          return interaction.reply({ content: "❌ Owner only.", ephemeral: true }).catch(() => {});
-        }
-        if (isBotTurnedOff()) {
-          return interaction.reply({ content: "The bot is already turned off.", ephemeral: true }).catch(() => {});
-        }
-        if (!writeBotState({ turnedOff: true, by: interaction.user.id, at: new Date().toISOString() })) {
-          return interaction.reply({ content: "❌ Could not save the bot state. Try again.", ephemeral: true }).catch(() => {});
-        }
-        try { await interaction.client.user.setPresence({ activities: [], status: "invisible" }); } catch {}
-        console.log(`⏻ Bot turned OFF by ${interaction.user.id}`);
-        return interaction.reply({ content: "🔴 Bot turned off. I ignore everything until an owner runs /turnboton.", ephemeral: true }).catch(() => {});
-      }
-
-      if (commandName === "turnboton") {
-        if (!isOwnerId(interaction.user.id)) {
-          return interaction.reply({ content: "❌ Owner only.", ephemeral: true }).catch(() => {});
-        }
-        if (!isBotTurnedOff()) {
-          return interaction.reply({ content: "The bot is already on.", ephemeral: true }).catch(() => {});
-        }
-        writeBotState({ turnedOff: false, by: interaction.user.id, at: new Date().toISOString() });
-        try { await interaction.client.user.setPresence({ activities: [], status: "online" }); } catch {}
-        console.log(`⏻ Bot turned ON by ${interaction.user.id}`);
-        return interaction.reply({ content: "🟢 Bot is back on.", ephemeral: true }).catch(() => {});
       }
 
       if (commandName === "massgenkey") {

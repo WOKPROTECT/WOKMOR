@@ -132,7 +132,7 @@ const SCRIPT_LIMIT = { free: 3, premium: 10, ultra: 999999 };
 /** Panel limits (Discord /setpanel) */
 const PANEL_LIMIT = { free: 3, premium: 10, ultra: 999999 };
 /** Standalone OBF tool limits */
-const OBF_LIMIT = { free: 5, premium: 15, ultra: 999999 };
+const OBF_LIMIT = { free: 999999999, premium: 999999999, ultra: 999999999 };
 /** Max Lua source size in characters (~25MB). Keep under typical proxy/body limits. */
 const MAX_SOURCE_CHARS = 25 * 1024 * 1024;
 const OBF_USAGE_FILE = path.join(DATA_DIR, "obf_usage.json");
@@ -5742,7 +5742,6 @@ app.get("/api/cooldown/:scriptId", requireInternalSecret, (req, res) => {
 app.post("/api/cooldown/set", requireInternalSecret, (req, res) => {
   const { scriptId, userId, cooldownMs } = req.body;
   if (!scriptId || !userId) return res.status(400).json({ error: "scriptId and userId required" });
-  if (!isPremium(userId)) return res.status(403).json({ error: "Premium required", premium: false });
   if (typeof cooldownMs !== "number" || cooldownMs < 60 * 1000) {
     return res.status(400).json({ error: "cooldownMs must be a number >= 60000 (1 minute)" });
   }
@@ -6648,7 +6647,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.17.2",
+    version: "1.18.0",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6675,7 +6674,17 @@ app.get("/api/status", (req, res) => {
 app.get("/updates", (req, res) => {
   const releases = [
     {
-      version: "1.17.2",
+      version: "1.18.0",
+      label: "FREE FOREVER \u00b7 @everyone",
+      items: [
+        "Every command is free: /freemode, /cooldownhwid, /resethwiduser, /blacklistrole, /changename and /changeprofilepic need no Premium.",
+        "Premium key granting is gone: /generateapikey and /premiumwhitelist removed from the bot.",
+        "The on/off switch is gone: /turnbotoff and /turnboton removed, the bot stays on.",
+        "Free obfuscation is unlimited: the free loadstring is infinite.",
+      ],
+    },
+    {
+      version: "1.18.0",
       label: "ALL W1KMOR \u00b7 @everyone",
       items: [
         "Every name is now W1KMOR: site, bot, loaders, keys and installers. Old WOKPROTECT keys still redeem.",
@@ -7145,9 +7154,9 @@ app.get("/obf", requireAuth, (req, res) => {
   const ultra = isUltra(userId);
   const limit = obfLimitFor(userId);
   const used = getObfUsed(userId);
-  const left = ultra ? 999999 : Math.max(0, limit - used);
-  const limitLabel = ultra ? "∞" : String(limit);
-  const leftLabel = ultra ? "∞" : String(left);
+  const left = Math.max(0, limit - used);
+  const limitLabel = limit >= 999999999 ? "∞" : String(limit);
+  const leftLabel = limit >= 999999999 ? "∞" : String(left);
 
   const obfEngineOptions = Object.values(OBF_MODES).map((engine) => {
     const selected = engine.id === "lubmour" ? " selected" : "";
@@ -7174,11 +7183,11 @@ app.get("/obf", requireAuth, (req, res) => {
   <div class="stats" style="margin-bottom:24px">
     <div class="stat"><b>${used}/${limitLabel}</b><span>OBF used</span></div>
     <div class="stat"><b>${leftLabel}</b><span>Remaining</span></div>
-    <div class="stat"><b>${ultra ? "Ultra Buyer" : premium ? "Buyer" : "Free"}</b><span>Free ${OBF_LIMIT.free} · Premium ${OBF_LIMIT.premium} · Ultra ∞</span></div>
+    <div class="stat"><b>${ultra ? "Ultra Buyer" : premium ? "Buyer" : "Free"}</b><span>Unlimited for everyone</span></div>
   </div>
 
   ${!ultra && left <= 0 ? `<div class="alert" style="margin-bottom:16px;padding:14px 16px;border:1px solid rgba(255,107,94,.4);border-radius:12px;background:rgba(255,107,94,.08)">
-    <b>Quota reached.</b> Free: ${OBF_LIMIT.free} · Premium: ${OBF_LIMIT.premium} · Ultra: unlimited.
+    <b>Quota reached.</b> Obfuscation is unlimited for everyone now.
     ${!premium ? '<a class="btn btn-gold btn-sm" href="/redeem" style="margin-left:10px">Redeem Premium</a>' : ""}
   </div>` : ""}
 
@@ -7317,7 +7326,7 @@ app.post("/api/obf", requireAuth, async (req, res) => {
     return res.status(403).json({
       error: isUltra(userId)
         ? `OBF quota error`
-        : `OBF quota reached (${used}/${limit}). Free ${OBF_LIMIT.free} · Premium ${OBF_LIMIT.premium} · Ultra unlimited.`,
+        : `OBF quota reached (${used}/${limit}).`,
       used, limit, premium: isPremium(userId), plan: getUserPlan(userId) || "free",
     });
   }
