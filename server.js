@@ -4604,6 +4604,8 @@ input,textarea,select{max-width:100%!important}
 table{max-width:100%!important}
 .side-brand,.side-user,.side-nav,.hm-grid>div,.steps>div,.rows>div,.v3-spec>div,.console-stats>div{min-width:0!important}
 .side-nav a,.engine-tag,.v3-chip,.sticker{white-space:nowrap!important}
+/* v9.2: page headings readable - solid dark lead word, gradient em stays */
+.page-head h1{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#2e353b!important;-webkit-text-fill-color:#2e353b!important;text-shadow:none!important}
 `;
 
 const SHARED_JS = `
@@ -6925,7 +6927,7 @@ app.get("/updates", (req, res) => {
 <main class="wrap">
   <section class="page-head">
     <div class="badge free" style="margin-bottom:14px">W1KMOR · RELEASE NOTES</div>
-    <h1 style="-webkit-text-fill-color:initial;color:var(--ink)">W1KMOR <em>updates</em></h1>
+    <h1>W1KMOR <em>updates</em></h1>
     <p>Release highlights for every W1KMOR release.</p>
   </section>
   <section style="padding:22px 0 72px">
