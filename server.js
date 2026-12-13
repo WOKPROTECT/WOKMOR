@@ -211,7 +211,7 @@ for (const file of faviconFallbacks) {
 
 const DISCORD_CLIENT_ID = process.env.DISCORD_CLIENT_ID || "";
 const DISCORD_CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET || "REPLACE_WITH_CLIENT_SECRET";
-const PUBLIC_ORIGIN = String(process.env.PUBLIC_URL || process.env.API_BASE || "https://labmours.up.railway.app").replace(/\/+$/, "");
+const PUBLIC_ORIGIN = String(process.env.PUBLIC_URL || process.env.API_BASE || "https://w1kmor.up.railway.app").replace(/\/+$/, "");
 const DISCORD_REDIRECT_URI = process.env.DISCORD_REDIRECT_URI || `${PUBLIC_ORIGIN}/auth/discord/callback`;
 
 function getDiscordRedirectUri(req) {
@@ -527,7 +527,6 @@ function writeBotConfig(data) { return writeJSON(BOT_CONFIG_FILE, data); }
 function readPremium() { return readJSON(PREMIUM_FILE, {}); }
 function writePremium(data) { return writeJSON(PREMIUM_FILE, data); }
 function readPremiumKeys() { return readJSON(PREMIUM_KEYS_FILE, []); }
-function isLuraphEnabled() { return true; }
 function writePremiumKeys(data) { return writeJSON(PREMIUM_KEYS_FILE, data); }
 function readCooldowns() { return readJSON(HWID_COOLDOWN_FILE, {}); }
 function writeCooldowns(data) { return writeJSON(HWID_COOLDOWN_FILE, data); }
@@ -1377,11 +1376,6 @@ const OBF_MODES = {
     id: "voidglass",
     name: "WOK OBFUSCATOR",
     desc: "Numeric byte vault with randomized decoy cells interleaved between real bytes and shuffled slots; the loader walks the index map. Portable Lua 5.1, larger output.",
-  },
-  luraph: {
-    id: "luraph",
-    name: "WOK OBFUSCATOR",
-    desc: "Obfuscated on Luraph's cloud (virtualization, bytecode mutation, control-flow scrambling). Premium & Ultra plans only.",
   },
 };
 
@@ -2421,75 +2415,6 @@ const PROTECTION_PROFILES = {
     score: 94,
   },
 };
-
-// ==================== LURAPH CLOUD OBFUSCATOR (paid plans) ====================
-// Remote obfuscation through the Luraph API. Active only when LURAPH_API_KEY is set.
-const LURAPH_API_BASE = "https://api.lura.ph/v1/";
-async function luraphObfuscate(plainSource, fileName) {
-  const apiKey = process.env.LURAPH_API_KEY;
-  if (!apiKey) throw new Error("Luraph is not configured (missing LURAPH_API_KEY)");
-  const headers = { "Luraph-API-Key": apiKey, "Content-Type": "application/json" };
-  const nodesRes = await fetch(LURAPH_API_BASE + "obfuscate/nodes", { headers });
-  if (!nodesRes.ok) throw new Error(`Luraph node lookup failed (HTTP ${nodesRes.status})`);
-  const nodes = await nodesRes.json().catch(() => ({}));
-  const node = nodes.recommendedId || Object.keys(nodes.nodes || {})[0];
-  if (!node) throw new Error("No Luraph obfuscation node available");
-  const jobRes = await fetch(LURAPH_API_BASE + "obfuscate/new", {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      node,
-      script: Buffer.from(plainSource, "utf8").toString("base64"),
-      fileName: String(fileName || "script.lua").slice(0, 255),
-      options: {
-        TARGET_VERSION: "Lua 5.1",
-        OPTIMIZATION_LEVEL: "Level 2",
-        DISABLE_LINE_INFORMATION: false,
-        ENABLE_COMPATIBILITY_MODE: false,
-        ENABLE_FFI_LIBRARY: false,
-        ENABLE_GC_FIXES: false,
-        HARDCODE_GLOBALS: false,
-        INTENSE_VM_STRUCTURE: false,
-        SMALL_INTEGERS: false,
-        STATIC_ENVIRONMENT: false,
-        USE_DEBUG_LIBRARY: false,
-        VM_COMPRESSION: false,
-      },
-      useTokens: false,
-      enforceSettings: false,
-    }),
-  });
-  const jobBody = await jobRes.text();
-  let job = {};
-  try { job = JSON.parse(jobBody); } catch (_) { /* non-JSON error body */ }
-  if (!jobRes.ok || !job.jobId) {
-    const msg = Array.isArray(job.errors) && job.errors.length
-      ? job.errors.map((e) => (e && e.message) || String(e)).join("; ")
-      : `HTTP ${jobRes.status}`;
-    throw new Error(`Luraph job could not start: ${msg}`);
-  }
-  // Status blocks until the job finishes (max 60s, max 3 calls per job), and
-  // reports success/error. Only download when the job actually succeeded.
-  let lastError = "unknown error";
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const stRes = await fetch(LURAPH_API_BASE + `obfuscate/status/${encodeURIComponent(job.jobId)}`, { headers });
-    const st = await stRes.json().catch(() => ({}));
-    if (!stRes.ok) {
-      lastError = (st && st.error) || `status check failed (HTTP ${stRes.status})`;
-      continue;
-    }
-    if (st && st.success === false) {
-      throw new Error(`Luraph could not obfuscate this script: ${st.error || "the job failed on Luraph's side"}`);
-    }
-    const dl = await fetch(LURAPH_API_BASE + `obfuscate/download/${encodeURIComponent(job.jobId)}`, { headers });
-    if (dl.ok) return await dl.text();
-    lastError = (dl.status === 404 || dl.status === 410)
-      ? "the result is no longer available on Luraph (job may have failed)"
-      : `download failed (HTTP ${dl.status})`;
-    break;
-  }
-  throw new Error(`Luraph obfuscation failed: ${lastError}`);
-}
 
 function normalizeProtectionSettings(input = {}) {
   const raw = input && typeof input === "object" ? input : {};
@@ -6512,7 +6437,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.16.1",
+    version: "1.16.2",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6538,6 +6463,14 @@ app.get("/api/status", (req, res) => {
 
 app.get("/updates", (req, res) => {
   const releases = [
+    {
+      version: "1.16.2",
+      label: "LURAPH GONE \u00b7 @everyone",
+      items: [
+        "The Luraph cloud engine was removed; the engine list and the /obf picker no longer offer it.",
+        "The Discord login redirect now defaults to https://w1kmor.up.railway.app/auth/discord/callback.",
+      ],
+    },
     {
       version: "1.16.1",
       label: "NEW CREST + SERVER \u00b7 @everyone",
@@ -6956,15 +6889,12 @@ app.get("/obf", requireAuth, (req, res) => {
   const used = getObfUsed(userId);
   const left = ultra ? 999999 : Math.max(0, limit - used);
   const limitLabel = ultra ? "∞" : String(limit);
-  const luraphReady = Boolean(process.env.LURAPH_API_KEY);
-  const luraphOn = isLuraphEnabled();
   const leftLabel = ultra ? "∞" : String(left);
 
-  const obfEngineOptions = Object.values(OBF_MODES).filter((engine) => engine.id !== "luraph" || (luraphOn && premium)).map((engine) => {
+  const obfEngineOptions = Object.values(OBF_MODES).map((engine) => {
     const selected = engine.id === "lubmour" ? " selected" : "";
     let label = engine.id === "lubmour" ? `${engine.name} (default)` : engine.name;
     let disabled = "";
-    if (engine.id === "luraph" && !luraphReady) { label += " \u00b7 unavailable"; disabled = " disabled"; }
     return `<option value="${escapeHtml(engine.id)}"${selected}${disabled}>${escapeHtml(label)}</option>`;
   }).join("");
   const obfModeDescriptions = JSON.stringify(Object.fromEntries(
@@ -7007,7 +6937,6 @@ app.get("/obf", requireAuth, (req, res) => {
       ${obfEngineOptions}
     </select>
     <p id="obfModeDesc" style="color:var(--mute);font-size:13px;margin:0 0 14px">${escapeHtml(OBF_MODES.lubmour.desc)}</p>
-    ${luraphOn && premium && !luraphReady ? `<p style="color:var(--amber);font-size:12.5px;margin:-6px 0 14px">Luraph cloud needs the LURAPH_API_KEY environment variable on this server (your key lives at lura.ph/dashboard/account). Add it in your host, and this mode lights up.</p>` : ""}
     <p style="color:var(--mute2);font-size:12px;margin:-8px 0 16px">LUBMOUR OBF layers randomized loaders; extra passes trade larger output and slower startup for more analysis work. It is not full bytecode virtualization, encryption, or a guarantee against source recovery. Test in the target runtime, which must allow loadstring or load.</p>
     <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:2px 0 12px">
       <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input id="runtimeIntegrity" type="checkbox" checked style="width:17px;height:17px;accent-color:var(--gold)"> Runtime integrity</label>
@@ -7141,30 +7070,11 @@ app.post("/api/obf", requireAuth, async (req, res) => {
     mode: mode || protection?.mode,
   });
   let out;
-  if (protectionSettings.mode === "luraph") {
-    if (!isLuraphEnabled()) {
-      return res.status(403).json({ error: "Luraph is turned off right now." });
-    }
-    if (!isPremium(userId)) {
-      return res.status(403).json({ error: "Luraph obfuscation requires a paid plan (Premium or Ultra).", premium: isPremium(userId), plan: getUserPlan(userId) || "free" });
-    }
-    if (!process.env.LURAPH_API_KEY) {
-      console.error("luraph obf skipped: LURAPH_API_KEY not set");
-      return res.status(503).json({ error: "Luraph is not configured on this server yet. Set the LURAPH_API_KEY environment variable (key lives at lura.ph/dashboard/account), or pick another engine mode." });
-    }
-    try {
-      out = await luraphObfuscate(source, req.body && req.body.name ? req.body.name : "script.lua");
-    } catch (e) {
-      console.error("luraph obf failed:", e.message);
-      return res.status(502).json({ error: `Luraph: ${e.message}` });
-    }
-  } else {
-    try {
-      out = obfuscateByMode(source, protectionSettings.mode, protectionSettings);
-    } catch (e) {
-      console.error("standalone obf failed:", e);
-      return res.status(500).json({ error: "Obfuscation failed" });
-    }
+  try {
+    out = obfuscateByMode(source, protectionSettings.mode, protectionSettings);
+  } catch (e) {
+    console.error("standalone obf failed:", e);
+    return res.status(500).json({ error: "Obfuscation failed" });
   }
   if (!out || !String(out).trim()) {
     return res.status(500).json({ error: "Obfuscation produced empty output" });
@@ -8735,7 +8645,7 @@ async function codeViaOpenRouter(prompt, sys) {
       const r = await axios.post(
         "https://openrouter.ai/api/v1/chat/completions",
         { model, messages: [{ role: "system", content: sys }, { role: "user", content: prompt }], max_tokens: 8192, temperature: 0.2 },
-        { headers: { Authorization: "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "HTTP-Referer": "https://valutmor.up.railway.app", "X-Title": "WOKPROTECT Code" }, timeout: CODE_TIMEOUT_MS }
+        { headers: { Authorization: "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "HTTP-Referer": "https://w1kmor.up.railway.app", "X-Title": "WOKPROTECT Code" }, timeout: CODE_TIMEOUT_MS }
       );
       const text = codeExtractText(r.data);
       if (text) return { code: codeStripFences(text), provider: "openrouter", model };
