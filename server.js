@@ -6684,7 +6684,7 @@ app.get("/updates", (req, res) => {
       ],
     },
     {
-      version: "1.18.0",
+      version: "1.17.2",
       label: "ALL W1KMOR \u00b7 @everyone",
       items: [
         "Every name is now W1KMOR: site, bot, loaders, keys and installers. Old WOKPROTECT keys still redeem.",
