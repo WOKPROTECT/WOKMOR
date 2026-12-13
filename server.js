@@ -4475,6 +4475,7 @@ a{color:#4c4436!important}a:hover{color:#2e2820!important}
 .plan li.no::before{color:#a3543e!important}
 .foot-in:after{-webkit-text-stroke:2px rgba(92,74,52,.4)!important}
 .engine-card h3{color:#2e2820!important}
+main.hm .v3-hero .hm-kicker,.db-hero .db-kicker{color:#4c4436!important;letter-spacing:3px!important}
 input,textarea,select{background:#fffdf6!important;border:1px solid rgba(92,74,52,.2)!important;color:#2e2820!important;border-radius:14px!important;box-shadow:none!important}
 input:focus,textarea:focus,select:focus{border-color:#8d95a2!important;box-shadow:0 0 0 3px rgba(141,149,162,.2)!important;outline:none!important}
 `;
@@ -6521,7 +6522,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.16.4",
+    version: "1.16.5",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6547,6 +6548,13 @@ app.get("/api/status", (req, res) => {
 
 app.get("/updates", (req, res) => {
   const releases = [
+    {
+      version: "1.16.5",
+      label: "KICKER FIX \u00b7 @everyone",
+      items: [
+        "The pink kicker line above the homepage headline is chrome and beige now.",
+      ],
+    },
     {
       version: "1.16.4",
       label: "RED PURGED + ENGINE NUMBERS \u00b7 @everyone",
