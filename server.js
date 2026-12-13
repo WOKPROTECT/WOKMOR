@@ -1289,92 +1289,92 @@ function scrambleBuffer(buf, key, seed) {
 const OBF_MODES = {
   vortex: {
     id: "vortex",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Bytes wind into rings of 48; every ring is spun by a hidden per-ring rotation, then sealed with an XOR key and additive drift keyed to each byte's original index. Portable Lua 5.1.",
   },
   eclipse: {
     id: "eclipse",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Every real byte hides on the even lane between random decoy bytes; the loader reads only the even lane under an XOR key and rolling additive drift. Portable Lua 5.1, larger output.",
   },
   prism: {
     id: "prism",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Every byte is bit-rotated by a hidden amount from a 32-byte key, then XOR-masked with a second key lane. Pure arithmetic, no bit library. Portable Lua 5.1.",
   },
   onyx: {
     id: "onyx",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Byte-permutation lattice: every byte passes a shuffled substitution box that rotates per block, over a split dual-cipher stream. Portable Lua 5.1.",
   },
   helix: {
     id: "helix",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Helical byte winding: each block is wound on a hidden stride, then sealed with a rolling XOR keystream and additive drift. Portable Lua 5.1.",
   },
   quasar: {
     id: "quasar",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Four alternating affine ciphers drift across the script while random decoy streams pad both ends. Portable Lua 5.1.",
   },
   ironshroud: {
     id: "ironshroud",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Every 64-byte block carries its own XOR key under a multiplicative-rolling additive cipher, padded with random decoy bytes. A raw dump reads as junk. Portable Lua 5.1.",
   },
   phantom: {
     id: "phantom",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Chained cipher stream: each byte locks to the byte before it with a rolling key, then the chunks ship shuffled. Cut one link and the chain collapses. Portable Lua 5.1.",
   },
   lubmour: {
     id: "lubmour",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Balanced: up to 2 randomized loader passes; Fortress: up to 3. Extra passes stop at 2 MiB intermediate or 12 MiB final output. Requires loadstring/load; larger output and slower startup are expected.",
   },
   kingmor: {
     id: "kingmor",
-    name: "WOK OBFUSCATOR · one pass",
+    name: "W1KMOR OBFUSCATOR · one pass",
     desc: "Existing single-pass randomized loader and layered byte transform; requires loadstring/load in the target runtime.",
   },
   light: {
     id: "light",
-    name: "WOK OBFUSCATOR · max compatibility",
+    name: "W1KMOR OBFUSCATOR · max compatibility",
     desc: "Minimal XOR + base64 — max compatibility, Lua 5.1 / Luau / all executors",
   },
   luau51: {
     id: "luau51",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Portable Lua 5.1 & Luau safe — no getfenv, no bit32, stable on Roblox",
   },
   strong: {
     id: "strong",
-    name: "WOK OBFUSCATOR · legacy two-pass",
+    name: "W1KMOR OBFUSCATOR · legacy two-pass",
     desc: "Existing two-pass wrapper for smaller payloads; large payloads fall back to one pass.",
   },
   arithmetic: {
     id: "arithmetic",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Single-stream reversible affine byte mapping with Base64; portable Lua 5.1 and compact output.",
   },
   segmented: {
     id: "segmented",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Independent per-chunk arithmetic mapping with randomized block order; portable Lua 5.1, larger wrapper.",
   },
   obsidian: {
     id: "obsidian",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Dual-layer seal: fixed-key XOR table under a rolling additive cipher, chunked base64 shell. Portable Lua 5.1, fast startup.",
   },
   nebula: {
     id: "nebula",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Splits the script into random-size shards, each sealed with its own cipher (additive or multiplicative) in shuffled order. No two builds alike.",
   },
   voidglass: {
     id: "voidglass",
-    name: "WOK OBFUSCATOR",
+    name: "W1KMOR OBFUSCATOR",
     desc: "Numeric byte vault with randomized decoy cells interleaved between real bytes and shuffled slots; the loader walks the index map. Portable Lua 5.1, larger output.",
   },
 };
@@ -4393,6 +4393,64 @@ main.hm .v3-hero .hm-kicker{color:#ff8a96!important;letter-spacing:5px!important
 /* footer */
 .foot{background:#0a0406!important;border-top:1px solid rgba(255,43,64,.25)!important}
 .foot-in:after{content:"WOKPROTECT";-webkit-text-stroke:2px rgba(255,43,64,.65)!important;font-family:'Anton',sans-serif!important}
+
+/* ==== W1KMOR CHROME & BEIGE skin ==== */
+:root,html:not([data-theme]){
+--bg:#f0e8d7;--bg2:#eae0cb;--panel:#faf5e9;--panel2:#f2e9d6;
+--line:rgba(92,74,52,.16);--line2:rgba(92,74,52,.36);
+--gold:#9aa2ae;--amber:#6e7683;--chrome:#b6bdc8;
+--ink:#2e2820;--mute:#7d6f5d;--mute2:#9d8e7a;
+--grad-gold:linear-gradient(135deg,#fcfdfe 0%,#dfe3e9 38%,#b3bac4 68%,#8d95a2 100%);
+--radius:18px;--radius-lg:28px;
+--shadow-glow:0 18px 50px rgba(92,74,52,.12);
+--grad-mesh:radial-gradient(900px 480px at 78% -10%,rgba(255,255,255,.9),transparent 60%),radial-gradient(700px 520px at 4% 34%,rgba(148,156,170,.16),transparent 60%);
+}
+html{background:#f0e8d7!important}
+body{background:#f0e8d7!important;color:#2e2820!important;background-image:radial-gradient(900px 480px at 78% -10%,rgba(255,255,255,.9),transparent 60%),radial-gradient(700px 520px at 4% 34%,rgba(148,156,170,.16),transparent 60%)!important;background-size:auto!important;background-attachment:fixed!important}
+body::before,body::after{display:none!important}
+::selection{background:#2e2820;color:#f0e8d7}
+.card,.plan,.stat,.sc,.box,.form,.steps>div,.rows>div,.workspace-panel,.term,.ticker,.v3-band,.features>div{border-radius:26px!important}
+.btn,.pill,.chip,.side-nav a,.workspace-nav-link,.side-user .badge.prem,.sticker,.engine-tag,.v3-spec i,.v3-steps i,.hm-steps i{border-radius:999px!important}
+input,select,textarea,pre{border-radius:16px!important}
+.term,.term-body{border-radius:22px!important}
+.workspace-panel,.card,.plan,.stat,.sc,.box,.form,.steps>div,.rows>div,.engine-card,.features>div{border:1px solid rgba(92,74,52,.14)!important;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.2)),#faf5e9!important;box-shadow:0 14px 34px rgba(92,74,52,.10)!important;color:#2e2820!important}
+.workspace-panel:hover,.card:hover,.plan:hover,.stat:hover,.sc:hover,.box:hover,.form:hover,.steps>div:hover,.rows>div:hover{border-color:rgba(92,74,52,.3)!important;transform:none!important;box-shadow:0 18px 40px rgba(92,74,52,.14)!important}
+.side{background:rgba(250,245,233,.82)!important;border:1px solid rgba(92,74,52,.14)!important;box-shadow:0 14px 40px rgba(92,74,52,.14)!important;backdrop-filter:blur(18px) saturate(140%)}
+.side-nav a{color:#7d6f5d!important}
+.side-nav a:hover{color:#2e2820!important;background:rgba(92,74,52,.07)!important}
+.side-nav a.on{color:#241f18!important;background:var(--grad-gold)!important;box-shadow:0 6px 18px rgba(92,74,52,.18)!important}
+.side-sep{background:rgba(92,74,52,.14)!important}
+.nav{background:rgba(250,245,233,.86)!important;border-bottom:1px solid rgba(92,74,52,.14)!important;box-shadow:none!important}
+.btn{background:rgba(255,255,255,.72)!important;color:#2e2820!important;border:1px solid rgba(92,74,52,.18)!important;box-shadow:0 4px 14px rgba(92,74,52,.08)!important}
+.btn:hover{border-color:rgba(92,74,52,.34)!important}
+.btn-gold{background:var(--grad-gold)!important;color:#241f18!important;box-shadow:0 8px 22px rgba(92,74,52,.20)!important;border:1px solid rgba(92,74,52,.2)!important;text-shadow:none!important}
+.btn-gold::after{display:none!important}
+.btn-discord{background:#2e2820!important;color:#f0e8d7!important;box-shadow:0 8px 22px rgba(92,74,52,.2)!important}
+.steps>div::before,.v3-steps i,.hm-steps i{background:var(--grad-gold)!important;color:#241f18!important;border:0!important;box-shadow:0 5px 14px rgba(92,74,52,.16)!important}
+.hm-title{color:#2e2820!important;text-shadow:none!important}
+.hm-title em{background:linear-gradient(135deg,#5d6470 0%,#22262c 55%,#8d95a2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;font-weight:600!important}
+.hm-lead,.hm-kicker{color:#7d6f5d!important}
+.ticker{border:1px solid rgba(92,74,52,.16)!important;background:#faf5e9!important;box-shadow:0 10px 26px rgba(92,74,52,.10)!important}
+.ticker-track span{color:#6b5d4c!important}
+.sticker{background:var(--grad-gold)!important;color:#241f18!important;border:0!important;box-shadow:0 6px 16px rgba(92,74,52,.16)!important}
+.engine-tag{background:rgba(92,74,52,.08)!important;color:#4c4436!important;border:1px solid rgba(92,74,52,.2)!important;box-shadow:none!important}
+.v3-spec i{background:rgba(255,255,255,.7)!important;color:#2e2820!important;border:1px solid rgba(92,74,52,.2)!important;box-shadow:none!important}
+.badge.prem{color:#241f18!important}
+.side-user .badge.prem{background:var(--grad-gold)!important;color:#241f18!important;border:0!important}
+.sc-ic{background:var(--grad-gold)!important;color:#241f18!important;border-radius:14px!important;box-shadow:0 5px 14px rgba(92,74,52,.14)!important}
+.v3-band{background:var(--grad-gold)!important;color:#241f18!important;border:0!important;box-shadow:0 20px 50px rgba(92,74,52,.18)!important;padding:28px!important}
+.v3-band h2,.v3-band h3{color:#241f18!important}
+.v3-band .btn-gold{background:#241f18!important;color:#faf5e9!important;border:0!important;box-shadow:0 8px 20px rgba(36,31,24,.35)!important}
+.term,.term-body{background:#262016!important;border:1px solid rgba(92,74,52,.4)!important;box-shadow:0 20px 50px rgba(92,74,52,.22)!important}
+.term *{color:#efe4cf!important}
+.v3-hero-r .term{box-shadow:0 20px 50px rgba(92,74,52,.22)!important}
+.workspace-nav-link.is-active{background:var(--grad-gold)!important;color:#241f18!important;box-shadow:0 6px 18px rgba(92,74,52,.16)!important}
+.workspace-nav-link:hover{color:#2e2820!important;background:rgba(92,74,52,.06)!important;border-color:transparent!important}
+.workspace-dock{background:rgba(250,245,233,.88)!important;border:1px solid rgba(92,74,52,.16)!important;box-shadow:0 14px 40px rgba(92,74,52,.18)!important}
+.workspace-dock .workspace-nav-link.is-active{background:var(--grad-gold)!important;color:#241f18!important;box-shadow:none!important}
+.menu button:hover,.dots:hover{background:rgba(92,74,52,.08)!important;color:#2e2820!important;border-color:rgba(92,74,52,.2)!important}
+.foot{border-top:1px solid rgba(92,74,52,.14)!important;background:transparent!important}
+
 `;
 
 const SHARED_JS = `
@@ -6437,7 +6495,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.16.2",
+    version: "1.16.3",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6464,6 +6522,14 @@ app.get("/api/status", (req, res) => {
 app.get("/updates", (req, res) => {
   const releases = [
     {
+      version: "1.16.3",
+      label: "CHROME & BEIGE SKIN \u00b7 @everyone",
+      items: [
+        "New site skin: chrome silver on warm beige, fully rounded cards, buttons and pills.",
+        "All obfuscation engines are now named W1KMOR OBFUSCATOR across the site and the bot.",
+      ],
+    },
+    {
       version: "1.16.2",
       label: "LURAPH GONE \u00b7 @everyone",
       items: [
@@ -6485,7 +6551,7 @@ app.get("/updates", (req, res) => {
       label: "WOKPROTECT REBRAND \u00b7 @everyone",
       items: [
         "The platform is now WOKPROTECT: new name across the site and the bot, with a text wordmark in the header.",
-        "Every obfuscation engine is now named WOK OBFUSCATOR (mode keys and behavior unchanged).",
+        "Every obfuscation engine is now named W1KMOR OBFUSCATOR (mode keys and behavior unchanged).",
         "Owner/admin defaults now point to the new owners; env vars still override.",
         "Whole-UI change: crimson-on-black console look with sharp edges, new display type (Anton) and Space Grotesk body text.",
       ],
