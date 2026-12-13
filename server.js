@@ -6848,7 +6848,6 @@ app.get("/updates", (req, res) => {
       items: [
         "Three new engines are live: Aurora Lanes, Gravity Well and Tidal Vault. 21 engines now, every single one free.",
         "New Engines gallery page: every engine with what it does, in one place, auto-built so it never goes stale.",
-        "Two new bot commands: /engines lists them all, /randomengine rolls one for you.",
         "The homepage ticker now announces the new engines.",
       ],
     },
