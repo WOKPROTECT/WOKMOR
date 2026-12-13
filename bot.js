@@ -85,7 +85,7 @@ console.log(`🚀 Multi-bot mode: ${BOTS.length} bot(s) akan dijalankan`);
 const OWNER_IDS = new Set(String(process.env.OWNER_IDS || process.env.OWNER_ID || "1576389074569396357,1506377243553697927").split(",").map(id => id.trim()).filter(Boolean));
 function isOwnerId(id) { return OWNER_IDS.has(String(id)); }
 
-// Support-server gate: slash-command users must be in the WOKPROTECT Discord server (override with env).
+// Support-server gate: slash-command users must be in the W1KMOR Discord server (override with env).
 const SUPPORT_GUILD_ID = process.env.REQUIRED_GUILD_ID || "1571554524605194400";
 const SUPPORT_INVITE = process.env.REQUIRED_GUILD_INVITE || "https://discord.gg/7XtVN63dZ8";
 async function isInSupportServer(client, userId) {
@@ -391,7 +391,7 @@ function premiumRequiredReply(commandName, extraNote) {
   const embed = new EmbedBuilder()
     .setTitle("👑 Premium Feature")
     .setDescription(
-      `The command \`/${commandName}\` is only available for **WOKPROTECT Premium** users.\n\n` +
+      `The command \`/${commandName}\` is only available for **W1KMOR Premium** users.\n\n` +
       `**Why upgrade?**\n` +
       `• 📜 **10 scripts** (Free: 2)\n` +
       `• 🎛️ \`/setpanel\` — up to **10 panels** (Free: 3 · Ultra: unlimited)\n` +
@@ -410,7 +410,7 @@ function premiumRequiredReply(commandName, extraNote) {
       `4. Redeem it on the website: ${CONFIG.apiBase}/redeem`
     )
     .setColor(0xFFD700)
-    .setFooter({ text: "WOKPROTECT ✦" });
+    .setFooter({ text: "W1KMOR ✦" });
 
   if (extraNote) embed.addFields({ name: "ℹ️ Note", value: extraNote });
 
@@ -808,7 +808,7 @@ const createExtras = function createExtras(ctx) {
   const commands = [
     new SlashCommandBuilder()
       .setName("generateapikey")
-      .setDescription("[OWNER ONLY] Generate WOKPROTECT Premium or Ultra Premium API key(s)")
+      .setDescription("[OWNER ONLY] Generate W1KMOR Premium or Ultra Premium API key(s)")
       .setDefaultMemberPermissions(0)
       .addStringOption(o =>
         o.setName("plan")
@@ -1009,7 +1009,7 @@ const createExtras = function createExtras(ctx) {
       if (interaction.isChatInputCommand() && interaction.commandName === "generateapikey") {
         // Owner-only command; authorization is checked by the configured OWNER_IDS allowlist.
         if (!isOwnerId(interaction.user.id)) {
-          await interaction.reply({ content: "❌ This command is restricted to the WOKPROTECT admin only.", ephemeral: true }).catch(() => {});
+          await interaction.reply({ content: "❌ This command is restricted to the W1KMOR admin only.", ephemeral: true }).catch(() => {});
           return true;
         }
         await interaction.deferReply({ ephemeral: true }).catch(() => {});
@@ -1047,7 +1047,7 @@ const createExtras = function createExtras(ctx) {
             { name: "🔑 Amount", value: String(data.keys.length), inline: true },
             { name: "🌐 Redeem at", value: `${CONFIG.apiBase}/redeem`, inline: false }
           )
-          .setFooter({ text: "Each API key can be redeemed once • WOKPROTECT" })
+          .setFooter({ text: "Each API key can be redeemed once • W1KMOR" })
           .setTimestamp();
 
         await interaction.editReply({ embeds: [embed] }).catch(() => {});
@@ -1184,7 +1184,7 @@ const createExtras = function createExtras(ctx) {
         return true;
       }
     } catch (err) {
-      console.error("❌ valutmor-extras error:", err);
+      console.error("❌ w1kmor-extras error:", err);
       try {
         if (interaction.deferred || interaction.replied) {
           await interaction.editReply({ content: "❌ Something went wrong. Please try again.", components: [] });
@@ -1585,7 +1585,7 @@ async function publishKeyDrop(interaction, { channel, keys, label, fileName, mes
   return interaction.editReply({ content: `✅ Key drop complete: **${sent}/${keys.length}** ${label} key(s) posted in <#${channel.id}>.` }).catch(() => {});
 }
 
-// Instant-invite helper: creates (and briefly caches) a one-click invite to the WOKPROTECT support server.
+// Instant-invite helper: creates (and briefly caches) a one-click invite to the W1KMOR support server.
 const joinInviteCache = { url: "", createdAt: 0 };
 async function makeSupportInvite(client) {
   try {
@@ -1605,7 +1605,7 @@ async function makeSupportInvite(client) {
         .first();
     }
     if (!channel) return SUPPORT_INVITE;
-    const invite = await channel.createInvite({ maxAge: 86400, maxUses: 0, unique: true, reason: "WOKPROTECT join-server request" });
+    const invite = await channel.createInvite({ maxAge: 86400, maxUses: 0, unique: true, reason: "W1KMOR join-server request" });
     joinInviteCache.url = invite.url;
     joinInviteCache.createdAt = Date.now();
     return invite.url;
@@ -2652,9 +2652,9 @@ ${sharedLoader}
       const commandName = interaction.commandName;
       if (commandName === "joinserver") {
         const joinUrl = await makeSupportInvite(interaction.client);
-        const joinEmbed = new EmbedBuilder().setColor(0x9B59B6).setDescription("Instant invite to the **WOKPROTECT** Discord server (valid 24 hours):");
+        const joinEmbed = new EmbedBuilder().setColor(0x9B59B6).setDescription("Instant invite to the **W1KMOR** Discord server (valid 24 hours):");
         const joinRow = new ActionRowBuilder().addComponents(
-          new ButtonBuilder().setLabel("Join the WOKPROTECT server").setStyle(ButtonStyle.Link).setURL(joinUrl)
+          new ButtonBuilder().setLabel("Join the W1KMOR server").setStyle(ButtonStyle.Link).setURL(joinUrl)
         );
         return interaction.reply({ embeds: [joinEmbed], components: [joinRow], ephemeral: true }).catch(() => {});
       }
@@ -2916,7 +2916,7 @@ ${sharedLoader}
             const planLabel = plan === "ultra" ? "Ultra Buyer" : "Buyer";
             const embed = new EmbedBuilder()
               .setTitle(`${plan === "ultra" ? "⚡" : "👑"} ${planLabel} Granted`)
-              .setDescription(`<@${targetUser.id}> has been granted **WOKPROTECT ${planLabel}**!`)
+              .setDescription(`<@${targetUser.id}> has been granted **W1KMOR ${planLabel}**!`)
               .setColor(plan === "ultra" ? 0xA855F7 : 0xFFD700)
               .addFields(
                 { name: "👤 User", value: `<@${targetUser.id}>`, inline: true },
@@ -2926,7 +2926,7 @@ ${sharedLoader}
                 { name: "📅 Expiry", value: expiry ? new Date(expiry).toLocaleString() : "♾️ Lifetime", inline: false },
                 { name: "🔄 Status", value: isNew ? "🆕 New grant" : "🔁 Updated", inline: true }
               )
-              .setFooter({ text: "WOKPROTECT ✦" })
+              .setFooter({ text: "W1KMOR ✦" })
               .setTimestamp();
 
             return interaction.editReply({ embeds: [embed] }).catch(() => {});
@@ -3026,7 +3026,7 @@ ${sharedLoader}
                 { name: "📅 Since", value: entry.since ? new Date(entry.since).toLocaleString() : "Unknown", inline: false },
                 { name: "⏱️ Expiry", value: entry.expiry ? new Date(entry.expiry).toLocaleString() : "♾️ Lifetime", inline: false }
               )
-              .setFooter({ text: "WOKPROTECT ✦" })
+              .setFooter({ text: "W1KMOR ✦" })
               .setTimestamp();
 
             return interaction.editReply({ embeds: [embed] }).catch(() => {});
@@ -3095,7 +3095,7 @@ ${sharedLoader}
         const statusText = premium ? "✅ **You are Premium!**" : "🆓 You are currently on the Free plan.";
 
         const embed = new EmbedBuilder()
-          .setTitle("👑 WOKPROTECT Premium")
+          .setTitle("👑 W1KMOR Premium")
           .setDescription(
             `${statusText}\n\n` +
             `**Free plan:** 2 scripts, 2 panels, lifetime whitelist, key system & HWID lock.\n\n` +
@@ -3117,7 +3117,7 @@ ${sharedLoader}
             `4. Redeem it on the website: ${CONFIG.apiBase}/redeem`
           )
           .setColor(0xFFD700)
-          .setFooter({ text: "WOKPROTECT ✦" })
+          .setFooter({ text: "W1KMOR ✦" })
           .setTimestamp();
 
         const row = new ActionRowBuilder().addComponents(
@@ -3997,7 +3997,7 @@ ${sharedLoader}
               { name: "🔑 Key Count", value: String(userKeys.length), inline: true },
               { name: "🖥️ HWID", value: userKeys.some(k => k.hwid) ? "🔒 Bound" : "🔓 Not bound", inline: true }
             )
-            .setFooter({ text: "WOKPROTECT ✦" })
+            .setFooter({ text: "W1KMOR ✦" })
             .setTimestamp();
 
           return interaction.editReply({ embeds: [embed] }).catch(() => {});

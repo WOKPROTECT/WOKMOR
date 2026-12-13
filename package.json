@@ -1,7 +1,7 @@
 {
-  "name": "kingmor",
+  "name": "w1kmor",
   "version": "2.1.0",
-  "description": "Kingmor - Lua protection system with multi Discord bot support",
+  "description": "W1KMOR - Lua protection system with multi Discord bot support",
   "main": "server.js",
   "scripts": {
     "start": "node server.js & node bot.js",

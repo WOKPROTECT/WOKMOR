@@ -49,14 +49,14 @@ const OWNER_DISCORD_IDS = ["1576389074569396357", "1506377243553697927"];
 const ADMIN_USER_IDS = new Set([...OWNER_DISCORD_IDS, ...String(process.env.ADMIN_USER_IDS || process.env.ADMIN_USER_ID || "").split(",").map(id => id.trim()).filter(Boolean)]);
 function isAdminId(id) { return ADMIN_USER_IDS.has(String(id)); }
 const DISCORD_INVITE = "https://discord.gg/7XtVN63dZ8";
-// Support-server gate: logins must be in the WOKPROTECT Discord server (override with env).
+// Support-server gate: logins must be in the W1KMOR Discord server (override with env).
 const REQUIRED_GUILD_ID = process.env.REQUIRED_GUILD_ID || "1571554524605194400";
 const REQUIRED_GUILD_INVITE = process.env.REQUIRED_GUILD_INVITE || DISCORD_INVITE;
 const SERVER_GATE_BODY = `
   <div style="max-width:640px;margin:0 auto;padding:80px 24px;text-align:center">
     <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8a8a8a">Membership required</div>
     <h1 style="font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin:14px 0 16px">Join the server first</h1>
-    <p style="color:#9a9a9a;font-size:16px;margin-bottom:30px">You need to be in the WOKPROTECT Discord server before you can use the site and the bot. Join with the button below, then come back and log in again.</p>
+    <p style="color:#9a9a9a;font-size:16px;margin-bottom:30px">You need to be in the W1KMOR Discord server before you can use the site and the bot. Join with the button below, then come back and log in again.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <a href="${REQUIRED_GUILD_INVITE}" target="_blank" rel="noopener" style="background:#fff;color:#000;border-radius:999px;padding:12px 24px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center">Join the Discord</a>
       <a href="/auth/discord" style="border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 24px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center">I joined, check again</a>
@@ -78,17 +78,17 @@ const BOT_INVITE_2 = process.env.BOT_INVITE_2 || botInviteUrl(BOT_2_CLIENT_ID);
 const BOT_INVITE_3 = process.env.BOT_INVITE_3 || botInviteUrl(BOT_3_CLIENT_ID);
 const BOT_INVITE_4 = process.env.BOT_INVITE_4 || botInviteUrl(BOT_4_CLIENT_ID);
 
-const BOT_1_NAME = process.env.BOT_1_NAME || "WOKPROTECT";
-const BOT_1_TAG = process.env.BOT_1_TAG || "WOKPROTECT#0001";
+const BOT_1_NAME = process.env.BOT_1_NAME || "W1KMOR";
+const BOT_1_TAG = process.env.BOT_1_TAG || "W1KMOR#0001";
 const BOT_1_AVATAR = process.env.BOT_1_AVATAR || "/wok-icon-192.png";
-const BOT_2_NAME = process.env.BOT_2_NAME || "WOKPROTECT Bot 2";
-const BOT_2_TAG = process.env.BOT_2_TAG || "WOKPROTECT#0002";
+const BOT_2_NAME = process.env.BOT_2_NAME || "W1KMOR Bot 2";
+const BOT_2_TAG = process.env.BOT_2_TAG || "W1KMOR#0002";
 const BOT_2_AVATAR = process.env.BOT_2_AVATAR || "/wok-icon-192.png";
-const BOT_3_NAME = process.env.BOT_3_NAME || "WOKPROTECT Bot 3";
-const BOT_3_TAG = process.env.BOT_3_TAG || "WOKPROTECT#0003";
+const BOT_3_NAME = process.env.BOT_3_NAME || "W1KMOR Bot 3";
+const BOT_3_TAG = process.env.BOT_3_TAG || "W1KMOR#0003";
 const BOT_3_AVATAR = process.env.BOT_3_AVATAR || "/wok-icon-192.png";
-const BOT_4_NAME = process.env.BOT_4_NAME || "WOKPROTECT Bot 4";
-const BOT_4_TAG = process.env.BOT_4_TAG || "WOKPROTECT#0004";
+const BOT_4_NAME = process.env.BOT_4_NAME || "W1KMOR Bot 4";
+const BOT_4_TAG = process.env.BOT_4_TAG || "W1KMOR#0004";
 const BOT_4_AVATAR = process.env.BOT_4_AVATAR || "/wok-icon-192.png";
 
 const BOT_STATS_FILE = path.join(DATA_DIR, "bot_stats.json");
@@ -392,7 +392,7 @@ const MAINTENANCE_ALLOWED_PREFIXES = ["/api", "/auth", "/login", "/logout", "/he
 const MAINTENANCE_HTML = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WOKPROTECT — Scheduled maintenance</title>
+<title>W1KMOR — Scheduled maintenance</title>
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -418,7 +418,7 @@ background:linear-gradient(115deg,#e8f3ff,#9cc6ff 25%,#3f7dff 60%,#1c4ed8);box-s
 .meta{margin-top:26px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6b7a97;font-family:'Exo 2',sans-serif}
 </style></head><body>
 <div class="card">
-<div class="kick">WOKPROTECT</div>
+<div class="kick">W1KMOR</div>
 <h1>Scheduled maintenance</h1>
 <p>The lab is getting a major upgrade right now. Everything will be back shortly, stronger than it left. Whitelisting, keys and script delivery keep running in the background.</p>
 <div class="bar"><i></i></div>
@@ -822,7 +822,7 @@ async function deleteScriptSource(scriptId) {
   }
 }
 
-// ==================== SOURCE PROTECTION (Kingmor KM1) ====================
+// ==================== SOURCE PROTECTION (W1KMOR KM1) ====================
 // Inspired by Faulmor-style staged delivery: source is XOR-scrambled at rest
 // with a per-script key derived from API_SECRET. Loader decrypts only after
 // key/HWID checks. This is NOT Faulmor's proprietary VM — that runs only on
@@ -1406,7 +1406,7 @@ function obfuscateLuaLight(plainSource) {
   const K = id(), S = id(), P = id(), D = id(), L = id();
   const keyLua = Array.from(key).join(",");
   const partsLua = parts.map((p, i) => `[${i + 1}]=[=[${p}]=]`).join(",");
-  return `-- This Obfuscate Generated By WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- This Obfuscate Generated By W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Light
 local ${K}={${keyLua}}
 local ${S}=${seed}
@@ -1490,7 +1490,7 @@ function obfuscateLuaLuau51(plainSource) {
   for (let i = 0; i < b64.length; i += piece) parts.push(b64.slice(i, i + piece));
   const v = { k1: id(), k2: id(), s1: id(), s2: id(), p: id(), x: id(), b: id(), d: id(), r: id() };
   const partsLua = parts.map((p, i) => `[${i + 1}]=[=[${p}]=]`).join(",");
-  return `-- This Obfuscate Generated By WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- This Obfuscate Generated By W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Luau / Lua 5.1
 local ${v.k1}={${Array.from(key1).join(",")}}
 local ${v.k2}={${Array.from(key2).join(",")}}
@@ -1606,7 +1606,7 @@ function obfuscateLuaArithmeticStream(plainSource) {
   const [keyName, stepName, partsName, decodeName, rawName, outputName, indexName, byteName, loadName, fnName] =
     Array.from({ length: 10 }, randomObfLuaIdentifier);
 
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Arithmetic Stream (portable Lua 5.1)
 local ${keyName}=${key}
 local ${stepName}=${step}
@@ -1651,7 +1651,7 @@ function obfuscateLuaSegmentShuffle(plainSource) {
   const [chunksName, decodeName, outputName, indexName, entryName, rawName, plainName, byteName, innerIndexName, loadName, fnName] =
     Array.from({ length: 11 }, randomObfLuaIdentifier);
 
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Segment Shuffle (portable Lua 5.1)
 local ${chunksName}={${chunksLua}}
 ${makeLuaBase64Decoder(decodeName)}
@@ -1699,7 +1699,7 @@ function obfuscateLuaObsidian(plainSource) {
   const [tabName, partsName, decodeName, rawName, outName, idxName, addName, byteName, loadName, fnName, akName, asName] =
     Array.from({ length: 12 }, randomObfLuaIdentifier);
 
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Obsidian Vault (portable Lua 5.1)
 local ${tabName}={${xtab.join(",")}}
 local ${partsName}={${partsLua}}
@@ -1754,7 +1754,7 @@ function obfuscateLuaNebula(plainSource) {
   const [segsName, decodeName, outName, idxName, entryName, rawName, plainName, byteName, loadName, fnName] =
     Array.from({ length: 10 }, randomObfLuaIdentifier);
 
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Nebula Split (portable Lua 5.1)
 local ${segsName}={${segsLua}}
 ${makeLuaBase64Decoder(decodeName)}
@@ -1803,7 +1803,7 @@ function obfuscateLuaVoidglass(plainSource) {
   const [cellsName, mapName, outName, idxName, slotName, byteName, loadName, fnName] =
     Array.from({ length: 8 }, randomObfLuaIdentifier);
 
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Void Glass (portable Lua 5.1)
 local ${cellsName}={${cells.map((c) => c.v).join(",")}}
 local ${mapName}={${map.join(",")}}
@@ -1850,7 +1850,7 @@ function obfuscateLuaVortex(plainSource) {
   for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) nib.push(x ^ y);
   const [partsName, nibName, kaName, aaName, decodeName, rawName, outName, posName, xbName, loadName, fnName] =
     Array.from({ length: 11 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Vortex Spiral (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${nibName}={${nib.join(",")}}
@@ -1909,7 +1909,7 @@ function obfuscateLuaEclipse(plainSource) {
   for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) nib.push(x ^ y);
   const [partsName, nibName, kaName, aaName, ssName, decodeName, rawName, outName, xbName, loadName, fnName] =
     Array.from({ length: 11 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Eclipse Veil (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${nibName}={${nib.join(",")}}
@@ -1959,7 +1959,7 @@ function obfuscateLuaPrism(plainSource) {
   for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) nib.push(x ^ y);
   const [partsName, nibName, kaName, decodeName, rawName, outName, posName, xbName, loadName, fnName] =
     Array.from({ length: 10 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Prism Cascade (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${nibName}={${nib.join(",")}}
@@ -2024,7 +2024,7 @@ function obfuscateLuaOnyx(plainSource) {
   const partsLua = parts.map((part, index) => `[${index + 1}]=[=[${part}]=]`).join(",");
   const [partsName, sboxName, invName, keysName, decodeName, rawName, outName, posName, gName, byteName, tName, loadName, fnName, a1Name, s1Name, m2Name, mvName, a2Name, s2Name] =
     Array.from({ length: 19 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Onyx Lattice (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${sboxName}={${sbox.join(",")}}
@@ -2102,7 +2102,7 @@ function obfuscateLuaHelix(plainSource) {
   for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) nib.push(x ^ y);
   const [partsName, nibName, decodeName, rawName, woundName, plainName, outName, startName, jName, gName, tName, xbName, xsName, aName, sName, stName, loadName, fnName] =
     Array.from({ length: 18 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Helix Cipher (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${nibName}={${nib.join(",")}}
@@ -2174,7 +2174,7 @@ function obfuscateLuaQuasar(plainSource) {
   const partsLua = parts.map((part, index) => `[${index + 1}]=[=[${part}]=]`).join(",");
   const [partsName, mName, mvName, kName, decodeName, rawName, outName, posName, hName, tName, byteName, gName, t2Name, nName, sName, loadName, fnName] =
     Array.from({ length: 17 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Quasar Drift (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${mName}={${m.join(",")}}
@@ -2238,7 +2238,7 @@ function obfuscateLuaIronShroud(plainSource) {
   for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) nib.push(x ^ y);
   const [partsName, nibName, decodeName, rawName, outName, posName, gName, byteName, tName, xbName, miName, aiName, siName, loadName, fnName] =
     Array.from({ length: 15 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Iron Shroud (portable Lua 5.1)
 local ${partsName}={${partsLua}}
 local ${nibName}={${nib.join(",")}}
@@ -2309,7 +2309,7 @@ function obfuscateLuaPhantomChain(plainSource) {
   for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) nib.push(x ^ y);
   const [chunksName, permName, nibName, decodeName, reName, rawName, outName, byteName, cName, rName, pName, xbName, ivName, seedName, stepName, loadName, fnName] =
     Array.from({ length: 17 }, randomObfLuaIdentifier);
-  return `-- Generated by WOKPROTECT https://discord.gg/7XtVN63dZ8
+  return `-- Generated by W1KMOR https://discord.gg/7XtVN63dZ8
 -- Mode: Phantom Chain (portable Lua 5.1)
 local ${chunksName}={${chunksLua}}
 local ${permName}={${permLua}}
@@ -2565,11 +2565,11 @@ function buildSecureLoader(plain, userKey, freeModeFlag, base, scriptId, doObfus
   // If no key was passed in the URL, resolve script_key at runtime (getgenv / _G)
   const useGlobalKey = !freeModeFlag && !uk;
 
-  // Optional trace: set WOKPROTECT_DEBUG=true before the loader to print each step to the executor console (LABMOUR_DEBUG still works too)
+  // Optional trace: set W1KMOR_DEBUG=true before the loader to print each step to the executor console (LABMOUR_DEBUG still works too)
   const dbgLua = `local _dbg=false
-pcall(function() if type(getgenv)=="function" and (getgenv().WOKPROTECT_DEBUG or getgenv().LABMOUR_DEBUG) then _dbg=true end end)
-pcall(function() if type(_G)=="table" and (_G.WOKPROTECT_DEBUG or _G.LABMOUR_DEBUG) then _dbg=true end end)
-local function dbg(m) if _dbg then pcall(warn,"[WOKPROTECT] "..tostring(m)) end end
+pcall(function() if type(getgenv)=="function" and (getgenv().W1KMOR_DEBUG or getgenv().LABMOUR_DEBUG) then _dbg=true end end)
+pcall(function() if type(_G)=="table" and (_G.W1KMOR_DEBUG or _G.LABMOUR_DEBUG) then _dbg=true end end)
+local function dbg(m) if _dbg then pcall(warn,"[W1KMOR] "..tostring(m)) end end
 dbg("loader started")
 `;
   const keyResolveBase = freeModeFlag
@@ -2636,7 +2636,7 @@ dbg("hwid check passed")`;
   const httpgetFn = `local function httpget(url)
   local list = {}
   local function add(f) if type(f)=="function" then list[#list+1]=f end end
-  if type(request)=="function" then add(function(u) local r=request({Url=u,Method="GET",Headers={["User-Agent"]="Kingmor/5"}}) if type(r)=="table" then return r.Body or r.body or r.Data or r.data end end) end
+  if type(request)=="function" then add(function(u) local r=request({Url=u,Method="GET",Headers={["User-Agent"]="W1KMOR/5"}}) if type(r)=="table" then return r.Body or r.body or r.Data or r.data end end) end
   if type(http_request)=="function" then add(function(u) local r=http_request({Url=u,Method="GET"}) if type(r)=="table" then return r.Body or r.body end end) end
   if type(syn)=="table" and type(syn.request)=="function" then add(function(u) local r=syn.request({Url=u,Method="GET"}) if type(r)=="table" then return r.Body or r.body end end) end
   if type(http)=="table" and type(http.request)=="function" then add(function(u) local r=http.request({Url=u,Method="GET"}) if type(r)=="table" then return r.Body or r.body end end) end
@@ -2721,7 +2721,7 @@ end`;
       pieces.push("[=[" + b64.slice(i, i + 4000) + "]=]");
     }
     const partsLua = pieces.map((p, idx) => "  [" + (idx + 1) + "]=" + p).join(",\n");
-    return `-- Kingmor secure loader v5-inline
+    return `-- W1KMOR secure loader v5-inline
 local HttpService=game:GetService("HttpService")
 local Players=game:GetService("Players")
 local lp=Players.LocalPlayer
@@ -2747,7 +2747,7 @@ run(decrypt(enc))
   const partBase = base + "/api/loader/" + scriptId + ".lua?pack=1&seed=" + seed + "&kh=" + keyHex + "&psz=" + CHUNK
     + (freeModeFlag || useGlobalKey ? "" : "&key=" + encodeURIComponent(uk));
 
-  return `-- Kingmor secure loader v5-pack
+  return `-- W1KMOR secure loader v5-pack
 local HttpService=game:GetService("HttpService")
 local Players=game:GetService("Players")
 local lp=Players.LocalPlayer
@@ -2774,7 +2774,7 @@ for i=1,parts do
         body=""
         break
       elseif #res>8 then
-        if res:sub(1,10)=="-- Kingmor" then lastErr="got bootstrap"
+        if res:sub(1,9)=="-- W1KMOR" then lastErr="got bootstrap"
         elseif #res<500 and res:find("Kick",1,true) then local fn=(loadstring or load)(res) if fn then pcall(fn) end return
         else body=res break end
       else lastErr="short:"..tostring(#res) end
@@ -2804,7 +2804,7 @@ run(decrypt(table.concat(pieces)))
 
 function generatePremiumKey() {
   const part = () => crypto.randomBytes(3).toString("hex").toUpperCase();
-  return `WOKPROTECT-${part()}-${part()}-${part()}`;
+  return `W1KMOR-${part()}-${part()}-${part()}`;
 }
 function escapeHtml(value) {
   return String(value)
@@ -3183,7 +3183,7 @@ body{background:#030914;color:#eaf6ff;background-image:radial-gradient(900px 520
 @media(max-width:860px){.nav-in{height:74px}.nav-links{margin-left:0}.hero{grid-template-columns:1fr;gap:42px;padding-top:82px}.hero h1{font-size:clamp(44px,12vw,68px)}.term{transform:none}.split{gap:38px}.brand:after{display:none}}
 @media(max-width:560px){.nav-right .badge,.nav-right .avatar{display:none}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero-stats>div{border-right:0;margin:0;padding:0}.hero{padding-bottom:58px}.section{padding:64px 0}}
 
-/* ===== WOKPROTECT Gold & Chrome visual system ===== */
+/* ===== W1KMOR Gold & Chrome visual system ===== */
 :root{
   --bg:#08090b;--bg2:#0e1013;--panel:#121418;--panel2:#1a1d22;
   --line:rgba(200,205,213,.13);--line2:rgba(200,205,213,.27);
@@ -3221,7 +3221,7 @@ body{background-color:var(--bg);color:var(--ink);background-image:var(--grad-mes
 .badge.prem{background:var(--grad-gold);color:#1a1409;box-shadow:0 4px 14px rgba(210,173,99,.18)}
 .badge.free{background:rgba(200,205,213,.045);border-color:rgba(200,205,213,.22);color:#b7bac0}
 .hero{padding:100px 0 78px;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);gap:64px}
-.hero:before{content:'WOKPROTECT / SECURE DELIVERY';top:34px;right:0;left:auto;color:rgba(210,173,99,.62);font-size:10px;letter-spacing:2px}
+.hero:before{content:'W1KMOR / SECURE DELIVERY';top:34px;right:0;left:auto;color:rgba(210,173,99,.62);font-size:10px;letter-spacing:2px}
 .hero h1,.page-head h1{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:-2.2px}
 .hero h1{font-size:clamp(44px,6vw,76px);line-height:1.01}
 .hero h1 em{background:linear-gradient(105deg,#f1dba7 0%,#d2ad63 38%,#d8dce1 72%,#f8f8f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -3527,7 +3527,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 3px rgba(245,184,61,.16)!important}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* ===== WOKPROTECT CLEAN UI (final layer) ===== */
+/* ===== W1KMOR CLEAN UI (final layer) ===== */
 :root,html:not([data-theme]){
   --bg:#0a0b0d;--bg2:#0e0f12;--panel:#121316;--panel2:#17181c;
   --line:rgba(228,231,238,.1);--line2:rgba(228,231,238,.2);
@@ -3590,7 +3590,7 @@ input,textarea,select{background:#0c0d10!important;border-color:var(--line2)!imp
   .nav-in{height:60px}
 }
 
-/* ===== WOKPROTECT METALLIC GOLD (final layer) ===== */
+/* ===== W1KMOR METALLIC GOLD (final layer) ===== */
 :root,html:not([data-theme]){
   --bg:#0b0803;--bg2:#131006;
   --panel:#1a1409;--panel2:#241b0d;
@@ -3658,7 +3658,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
 .foot{border-top:1px solid var(--line)!important;background:#0d0a04}
 .foot-in a:hover{color:var(--amber)}
 
-/* ===== WOKPROTECT HOME LAYOUT (metallic gold) ===== */
+/* ===== W1KMOR HOME LAYOUT (metallic gold) ===== */
 .hm{width:min(1180px,calc(100% - 40px))}
 .hm-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:76px 0 30px}
 .hm-kicker{display:inline-flex;align-items:center;padding:8px 20px;border-radius:999px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(227,189,85,.13),rgba(227,189,85,.03));color:var(--amber);font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
@@ -3704,7 +3704,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
   .hm-band{padding:24px 20px}
 }
 
-/* ===== WOKPROTECT DASHBOARD LAYOUT (metallic gold) ===== */
+/* ===== W1KMOR DASHBOARD LAYOUT (metallic gold) ===== */
 .db{width:min(1180px,calc(100% - 40px));padding-bottom:40px}
 .db-hero{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;margin:34px 0 22px;padding:26px 30px;border:1px solid var(--line2);border-radius:16px;background:radial-gradient(520px 200px at 8% 0%,rgba(227,189,85,.14),transparent 60%),linear-gradient(180deg,#1d1608,#141005);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,232,170,.09)}
 .db-hero h1{margin:6px 0 4px;font-size:clamp(28px,3.6vw,42px)!important;letter-spacing:-1.2px}
@@ -3723,7 +3723,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
 .db-slots{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--amber);letter-spacing:.5px;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(227,189,85,.08);white-space:nowrap}
 @media(max-width:760px){.db-hero{flex-direction:column;align-items:flex-start}}
 
-/* ===== WOKPROTECT MODERN-CLASSIC (final layer) ===== */
+/* ===== W1KMOR MODERN-CLASSIC (final layer) ===== */
 :root,html:not([data-theme]){
   --bg:#0a0805;--bg2:#100d07;
   --panel:#171208;--panel2:#201808;
@@ -3762,7 +3762,7 @@ a:hover{color:var(--amber)}
 .foot-in{letter-spacing:.8px}
 .term{border-radius:18px!important}
 .hm-stats,.hm-stats>div{border-radius:16px}
-/* ===== WOKPROTECT TECHNICAL (final layer) ===== */
+/* ===== W1KMOR TECHNICAL (final layer) ===== */
 :root,html:not([data-theme]){
   --bg:#05070a;--bg2:#090c11;
   --panel:#0b0f14;--panel2:#101620;
@@ -3804,7 +3804,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
 a:hover{color:var(--amber)}
 .section{padding:72px 0}
 .foot-in{letter-spacing:.5px}
-/* ===== WOKPROTECT STRUCTURE V3 ===== */
+/* ===== W1KMOR STRUCTURE V3 ===== */
 .v3-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 40px}
 .v3-hero-l{text-align:left}
 .v3-hero-l .hm-cta{justify-content:flex-start}
@@ -3852,7 +3852,7 @@ a:hover{color:var(--amber)}
 .v3-hero-r .term-body{min-height:0;padding:18px 20px}
 .v3-strip b{font-size:22px}
 
-/* ===== WOKPROTECT NEON VIOLET (final layer) ===== */
+/* ===== W1KMOR NEON VIOLET (final layer) ===== */
 :root,html:not([data-theme]){
   --bg:#08040f;--bg2:#0d0718;
   --panel:#120a1f;--panel2:#1a0f2b;
@@ -3941,7 +3941,7 @@ input,textarea,select{background:rgba(167,139,250,.05)!important;border:1px soli
 .hero-stats b{font-family:var(--mono)!important;text-shadow:none!important}
 
 
-/* ===== WOKPROTECT V6 "BRUTAL CONSOLE" (final layer) ===== */
+/* ===== W1KMOR V6 "BRUTAL CONSOLE" (final layer) ===== */
 :root,html:not([data-theme]){
   --bg:#000000;--panel:#0a0a0a;--panel2:#0b0b0b;--ink:#f2f2f2;--mute:#9a9a9a;--mute2:#6b6b6b;
   --line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.2);
@@ -4021,7 +4021,7 @@ input:focus,textarea:focus,select:focus{border-color:#f5f5f5!important;box-shado
   /* --- footer wordmark --- */
   .foot{background:#060606!important;border-top:2px solid rgba(255,255,255,.16)!important}
   .foot-in{padding:26px 0 30px}
-  .foot-in:after{content:"WOKPROTECT";display:block;margin-top:12px;font-family:'Archivo Black',sans-serif;font-size:clamp(46px,8.5vw,104px);line-height:.95;letter-spacing:1px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+  .foot-in:after{content:"W1KMOR";display:block;margin-top:12px;font-family:'Archivo Black',sans-serif;font-size:clamp(46px,8.5vw,104px);line-height:.95;letter-spacing:1px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
 }
 
 /* --- ticker marquee --- */
@@ -4292,7 +4292,7 @@ main.hm .v3-hero .v3-hero-l{width:100%!important;max-width:100%!important;margin
 }
 @media(min-width:901px) and (max-width:1150px){.shell-main{padding-top:170px!important}}
 
-/* ===== v8 WOKPROTECT RED (final layer) ===== */
+/* ===== v8 W1KMOR RED (final layer) ===== */
 :root{--ink:#f6eef0;--mute:#b49ba0;--mute2:#7d6469;--line:rgba(255,43,64,.16);--line2:rgba(255,43,64,.3);--acc:#ff2b40;--acc2:#ff5c6e}
 html,body{background:#0c0507!important;background-image:none!important;background-attachment:scroll!important;color:#f6eef0!important}
 body{font-family:'Space Grotesk','Inter',sans-serif!important}
@@ -4392,7 +4392,7 @@ main.hm .v3-hero .hm-kicker{color:#ff8a96!important;letter-spacing:5px!important
 .login-logo{height:130px!important;width:auto!important;max-width:72%!important;display:block;margin:0 auto 18px!important}
 /* footer */
 .foot{background:#0a0406!important;border-top:1px solid rgba(255,43,64,.25)!important}
-.foot-in:after{content:"WOKPROTECT";-webkit-text-stroke:2px rgba(255,43,64,.65)!important;font-family:'Anton',sans-serif!important}
+.foot-in:after{content:"W1KMOR";-webkit-text-stroke:2px rgba(255,43,64,.65)!important;font-family:'Anton',sans-serif!important}
 
 /* ==== W1KMOR CHROME & BEIGE skin ==== */
 :root,html:not([data-theme]){
@@ -4586,10 +4586,24 @@ main.hm .v3-hero-r{margin:38px auto 0!important;max-width:680px!important;width:
 .faq details{border-radius:20px!important}
 /* footer */
 .foot{background:transparent!important;border-top:1px solid rgba(31,27,22,.1)!important}
-.foot-in:after{content:"WOKPROTECT";-webkit-text-stroke:2px rgba(33,28,21,.3)!important;font-family:'Sora',sans-serif!important;font-weight:800!important}
+.foot-in:after{content:"W1KMOR";-webkit-text-stroke:2px rgba(33,28,21,.3)!important;font-family:'Sora',sans-serif!important;font-weight:800!important}
 .brand-img{height:34px!important;width:auto;display:block}
 .topbar .brand-img{height:28px!important}
 .login-logo{height:120px!important;width:auto!important;max-width:70%!important;display:block;margin:0 auto 16px!important}
+
+/* ===== v9.1 watermark + fit (final) ===== */
+body{background:transparent!important;overflow-wrap:break-word!important;min-width:0!important}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("/wok-icon-512.png") no-repeat center 42%;background-size:min(48vmin,540px);opacity:.05}
+@media(max-width:700px){html::before{background-size:min(64vmin,440px);opacity:.06}}
+*,*::before,*::after{box-sizing:border-box!important}
+html,body{max-width:100vw!important;overflow-x:hidden!important}
+img,svg,video,canvas{max-width:100%!important;height:auto!important}
+h1,h2,h3,h4,p,li,small,label,button,a{overflow-wrap:break-word!important}
+.mono,.term-body,code,pre{overflow-wrap:anywhere!important;min-width:0!important}
+input,textarea,select{max-width:100%!important}
+table{max-width:100%!important}
+.side-brand,.side-user,.side-nav,.hm-grid>div,.steps>div,.rows>div,.v3-spec>div,.console-stats>div{min-width:0!important}
+.side-nav a,.engine-tag,.v3-chip,.sticker{white-space:nowrap!important}
 `;
 
 const SHARED_JS = `
@@ -4626,7 +4640,7 @@ function workspaceNavItems(active) {
   return WORKSPACE_NAV_ITEMS.map((item) => `<a class="workspace-nav-link${active === item.key ? " is-active" : ""}" href="${item.href}"${active === item.key ? ' aria-current="page"' : ""}>${item.icon}<span>${item.label}</span></a>`).join("");
 }
 function workspaceSidebar(active) {
-  return `<aside class="workspace-sidebar"><div class="workspace-side-title">WOKPROTECT / WORKSPACE</div><nav aria-label="Workspace">${workspaceNavItems(active)}</nav><div class="workspace-side-foot">Your scripts, protection tools and account controls.</div></aside>`;
+  return `<aside class="workspace-sidebar"><div class="workspace-side-title">W1KMOR / WORKSPACE</div><nav aria-label="Workspace">${workspaceNavItems(active)}</nav><div class="workspace-side-foot">Your scripts, protection tools and account controls.</div></aside>`;
 }
 function workspaceDock(active) {
   return `<nav class="workspace-dock" aria-label="Workspace tabs">${workspaceNavItems(active)}</nav>`;
@@ -4663,7 +4677,7 @@ function page({ req, title, active, body, script, bare, workspace = false }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>${escapeHtml(title.replaceAll("THE LAB", "WOKPROTECT"))}</title>
+<title>${escapeHtml(title.replaceAll("THE LAB", "W1KMOR"))}</title>
 <meta name="theme-color" content="#000000">
 ${FAVICON}
 ${FONTS}
@@ -4672,14 +4686,14 @@ ${FONTS}
 <body${workspace ? ' class="workspace-page"' : ""}>
 <div class="shell${noSide ? " no-side" : ""}">
 ${noSide ? "" : `<aside class="side" id="navLinks">
-  <a class="side-brand" href="/" aria-label="WOKPROTECT home"><img class="brand-img" src="/wok-logo.png" alt="WOKPROTECT"></a>
+  <a class="side-brand" href="/" aria-label="W1KMOR home"><img class="brand-img" src="/wok-logo.png" alt="W1KMOR"></a>
   <nav class="side-nav">
     ${link("/", "Home", "home")}
     ${link("/dashboard", "Workspace", "dashboard")}
     ${user ? link("/profile", "Profile", "profile") : ""}
     ${link("/obf", "Protection lab", "obf")}
     ${user ? link("/free", "Free", "free") : ""}
-    ${link("/updates", "WOKPROTECT Updates", "updates")}
+    ${link("/updates", "W1KMOR Updates", "updates")}
     ${isAdminUser ? `<div class="side-sep"></div>${link("/admin/sources", "Player Source", "sources")}${link("/admin/servers", "Bot Servers", "servers")}${link("/admin/payments", "Payments", "payments")}${link("/admin/dashboard", "Admin", "admin")}` : ""}
     <div class="side-sep"></div>
     <a href="${DISCORD_INVITE}" target="_blank" rel="noopener">Discord</a>
@@ -4687,11 +4701,11 @@ ${noSide ? "" : `<aside class="side" id="navLinks">
   <div class="side-user">${right}</div>
 </aside>`}
 <div class="shell-main">
-${noSide ? "" : `<div class="topbar"><a href="/"><img class="brand-img" src="/wok-logo.png" alt="WOKPROTECT"></a><button class="burger" onclick="toggleNav()" aria-label="Menu"><span class="burger-lines" aria-hidden="true"></span></button></div>`}
+${noSide ? "" : `<div class="topbar"><a href="/"><img class="brand-img" src="/wok-logo.png" alt="W1KMOR"></a><button class="burger" onclick="toggleNav()" aria-label="Menu"><span class="burger-lines" aria-hidden="true"></span></button></div>`}
 ${workspace ? `<div class="workspace-shell"><div class="workspace-main">${body}</div></div>` : body}
 ${bare ? "" : `<footer class="foot"><div class="wrap foot-in">
-  <span>WOKPROTECT — Lua whitelisting</span>
-  <nav><a href="/updates">WOKPROTECT Updates</a><a href="/redeem">Redeem</a><a href="${BOT_INVITE}" target="_blank" rel="noopener">Invite bot</a><a href="${DISCORD_INVITE}" target="_blank" rel="noopener">Support</a></nav>
+  <span>W1KMOR — Lua whitelisting</span>
+  <nav><a href="/updates">W1KMOR Updates</a><a href="/redeem">Redeem</a><a href="${BOT_INVITE}" target="_blank" rel="noopener">Invite bot</a><a href="${DISCORD_INVITE}" target="_blank" rel="noopener">Support</a></nav>
 </div></footer>`}
 </div>
 </div>
@@ -4708,8 +4722,8 @@ app.get("/login", (req, res) => {
   res.send(page({
     req, title: "THE LAB — Login", active: "", bare: true,
     body: `<main class="wrap center"><div class="card" style="text-align:center">
-      <img class="login-logo" src="/wok-logo.png" alt="WOKPROTECT">
-      <h1>Log in to WOKPROTECT</h1>
+      <img class="login-logo" src="/wok-logo.png" alt="W1KMOR">
+      <h1>Log in to W1KMOR</h1>
       <p>Use your Discord account to manage and protect your Lua scripts.</p>
       <div class="stack">
         <a class="btn btn-discord btn-block" href="/auth/discord">Login with Discord</a>
@@ -4795,10 +4809,10 @@ app.get("/select-bot", (req, res) => {
   } catch (e) {
     console.error("getBotCatalog failed:", e);
     catalog = [
-      { id: "1", name: "WOKPROTECT", tag: "WOKPROTECT#0001", avatar: "/wok-icon-192.png", invite: BOT_INVITE, clientId: BOT_1_CLIENT_ID, full: true },
-      { id: "2", name: "WOKPROTECT Bot 2", tag: "WOKPROTECT#0002", avatar: "/wok-icon-192.png", invite: BOT_INVITE_2, clientId: BOT_2_CLIENT_ID, full: !!BOT_2_CLIENT_ID },
-      { id: "3", name: "WOKPROTECT Bot 3", tag: "WOKPROTECT#0003", avatar: "/wok-icon-192.png", invite: BOT_INVITE_3, clientId: BOT_3_CLIENT_ID, full: !!BOT_3_CLIENT_ID },
-      { id: "4", name: "WOKPROTECT Bot 4", tag: "WOKPROTECT#0004", avatar: "/wok-icon-192.png", invite: BOT_INVITE_4, clientId: BOT_4_CLIENT_ID, full: !!BOT_4_CLIENT_ID },
+      { id: "1", name: "W1KMOR", tag: "W1KMOR#0001", avatar: "/wok-icon-192.png", invite: BOT_INVITE, clientId: BOT_1_CLIENT_ID, full: true },
+      { id: "2", name: "W1KMOR Bot 2", tag: "W1KMOR#0002", avatar: "/wok-icon-192.png", invite: BOT_INVITE_2, clientId: BOT_2_CLIENT_ID, full: !!BOT_2_CLIENT_ID },
+      { id: "3", name: "W1KMOR Bot 3", tag: "W1KMOR#0003", avatar: "/wok-icon-192.png", invite: BOT_INVITE_3, clientId: BOT_3_CLIENT_ID, full: !!BOT_3_CLIENT_ID },
+      { id: "4", name: "W1KMOR Bot 4", tag: "W1KMOR#0004", avatar: "/wok-icon-192.png", invite: BOT_INVITE_4, clientId: BOT_4_CLIENT_ID, full: !!BOT_4_CLIENT_ID },
     ];
   }
   const rows = catalog.map((b) => {
@@ -4836,7 +4850,7 @@ app.get("/select-bot", (req, res) => {
     </div>
     <aside class="workspace-panel invite-guide">
       <div class="panel-kicker">INVITE DIRECTORY</div>
-      <h2>Connect WOKPROTECT</h2>
+      <h2>Connect W1KMOR</h2>
       <p class="panel-copy">Need to add a bot to another server? Use the Invite button on the matching card. Your current workspace is highlighted in gold.</p>
       <div class="invite-guide-list">
         <div><span class="guide-dot ready"></span><span><b>Ready</b><small>Configured and online</small></span></div>
@@ -5544,8 +5558,8 @@ app.post("/api/premium/redeem", requireAuth, requireCsrf, async (req, res) => {
     return res.status(status).json({ error });
   };
 
-  if (!/^(?:WOKPROTECT|THELAB|KINGMOR)-[0-9A-F]{6}-[0-9A-F]{6}-[0-9A-F]{6}$/.test(raw)) {
-    return fail(400, "Invalid key format. New WOKPROTECT premium keys look like WOKPROTECT-XXXXXX-XXXXXX-XXXXXX.");
+  if (!/^(?:W1KMOR|WOKPROTECT|THELAB|KINGMOR)-[0-9A-F]{6}-[0-9A-F]{6}-[0-9A-F]{6}$/.test(raw)) {
+    return fail(400, "Invalid key format. New W1KMOR premium keys look like W1KMOR-XXXXXX-XXXXXX-XXXXXX.");
   }
 
   const keys = readPremiumKeys();
@@ -5885,7 +5899,7 @@ async function triggerWebhookAsync({ scriptId, key, hwid, userId, username }) {
           { name: "HWID", value: hwid || "Not provided", inline: false },
         ],
         timestamp: new Date().toISOString(),
-        footer: { text: "Kingmor 👑" },
+        footer: { text: "W1KMOR 👑" },
       }]
     }, { timeout: 5000 });
   } catch (err) {
@@ -6013,7 +6027,7 @@ return`;
   function buildBootstrap(sourceLen, keyValue, freeModeFlag) {
     const parts = Math.max(1, Math.ceil(sourceLen / CHUNK_SIZE));
     const keyLua = freeModeFlag ? "" : String(keyValue || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-    return `-- Kingmor chunked loader (${parts} parts, ${sourceLen} bytes)
+    return `-- W1KMOR chunked loader (${parts} parts, ${sourceLen} bytes)
 local _km_HttpService = game:GetService("HttpService")
 local _km_Players = game:GetService("Players")
 local _km_lp = _km_Players.LocalPlayer
@@ -6053,7 +6067,7 @@ for _km_i = 1, _km_parts do
     if _km_lp then _km_lp:Kick("VALUMOR | Failed to download script part " .. tostring(_km_i)) end
     return
   end
-  if string.sub(_km_chunk, 1, 10) == "-- Kingmor" and string.find(_km_chunk, "Kick", 1, true) then
+  if string.sub(_km_chunk, 1, 9) == "-- W1KMOR" and string.find(_km_chunk, "Kick", 1, true) then
     local fn, err = loadstring(_km_chunk)
     if fn then fn() end
     return
@@ -6072,7 +6086,7 @@ _km_fn()`;
 
   function buildInlineWrapper(sourceCode, keyValue, freeModeFlag) {
     if (freeModeFlag) {
-      return `-- Kingmor Protection System
+      return `-- W1KMOR Protection System
 local _km_hwid = ""
 pcall(function()
   _km_hwid = tostring(game:GetService("RbxAnalyticsService"):GetClientId())
@@ -6085,7 +6099,7 @@ end)
 ${sourceCode}`;
     }
     const keyLua = String(keyValue || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-    return `-- Kingmor Protection System
+    return `-- W1KMOR Protection System
 local _km_HttpService = game:GetService("HttpService")
 local _km_Players = game:GetService("Players")
 local _km_lp = _km_Players.LocalPlayer
@@ -6237,7 +6251,7 @@ ${sourceCode}`;
       ? `script_key = ${JSON.stringify(userScriptKey)};\nloadstring(game:HttpGet("${loaderUrl}"))()`
       : `loadstring(game:HttpGet("${loaderUrl}"))()`;
   return res.status(200).send(page({
-    req, title: `WOKPROTECT • ${script.name}`, active: "", bare: true,
+    req, title: `W1KMOR • ${script.name}`, active: "", bare: true,
     body: `<main class="wrap center"><div class="card" style="text-align:center;width:min(620px,100%)">
       <span class="badge prem">👑 Source protected</span>
       <h1 style="margin-top:14px">${escapeHtml(script.name)}</h1>
@@ -6526,11 +6540,11 @@ app.get("/", (req, res) => {
 
   const body = `
 <main class="wrap hm">
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: WOKPROTECT CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: WOKPROTECT CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span></div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: W1KMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span><span>NEW ENGINES LIVE: VORTEX SPIRAL &nbsp;•&nbsp; ECLIPSE VEIL &nbsp;•&nbsp; PRISM CASCADE &nbsp;•&nbsp; NEW: W1KMOR CODE · AI CODE GENERATOR &nbsp;•&nbsp; IRON SHROUD &nbsp;•&nbsp; PHANTOM CHAIN &nbsp;•&nbsp; ONYX LATTICE &nbsp;•&nbsp; HELIX CIPHER &nbsp;•&nbsp; QUASAR DRIFT &nbsp;•&nbsp; OBSIDIAN VAULT &nbsp;•&nbsp; NEBULA SPLIT &nbsp;•&nbsp; VOID GLASS &nbsp;•&nbsp; KEYS · HWID LOCK · DISCORD DELIVERY &nbsp;•&nbsp; </span></div></div>
   <section class="v3-hero">
     <div class="v3-hero-l">
       <div class="sticker">NEW ENGINES LIVE</div>
-      <div class="hm-kicker">WOKPROTECT · Lua Protection Workspace</div>
+      <div class="hm-kicker">W1KMOR · Lua Protection Workspace</div>
       ${user ? `<div class="welcome-back">Welcome back, <b>${escapeHtml(user.username)}</b></div>` : ""}
       <h1 class="hm-title">Ship Lua scripts.<br><em>Keep the source yours.</em></h1>
       <p class="hm-lead">Encrypted source storage, device-bound keys, Discord delivery and a protection lab that tells you what to fix before you ship.</p>
@@ -6574,7 +6588,7 @@ app.get("/", (req, res) => {
           <span class="ln"><span class="c">-- buyer-side loader</span></span>
           <span class="ln"><span class="k">script_key</span> = <span class="s">"YOUR_KEY"</span></span>
           <span class="ln"><span class="k">loadstring</span>(game:<span class="k">HttpGet</span>(<span class="s">"${escapeHtml(base)}/api/loader/3fa9…e1.lua"</span>))()</span>
-          <span class="ln"><span class="c">-- WOKPROTECT verification pipeline</span></span>
+          <span class="ln"><span class="c">-- W1KMOR verification pipeline</span></span>
           <span class="ln"><span class="ok">✓</span> key valid, not expired</span>
           <span class="ln"><span class="ok">✓</span> HWID matches the bound device</span>
           <span class="ln"><span class="ok">✓</span> source delivered, webhook sent</span>
@@ -6617,7 +6631,7 @@ app.get("/", (req, res) => {
 
 
   <section class="v3-band">
-    <div><h2>WOKPROTECT Code is live</h2><p>Describe what you need, get complete working code. A chain of AI providers rotates automatically when one is busy.</p></div>
+    <div><h2>W1KMOR Code is live</h2><p>Describe what you need, get complete working code. A chain of AI providers rotates automatically when one is busy.</p></div>
     <a class="btn btn-gold" href="/codegen">Open the code generator</a>
   </section>
 
@@ -6634,7 +6648,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.17.1",
+    version: "1.17.2",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6660,6 +6674,15 @@ app.get("/api/status", (req, res) => {
 
 app.get("/updates", (req, res) => {
   const releases = [
+    {
+      version: "1.17.2",
+      label: "ALL W1KMOR \u00b7 @everyone",
+      items: [
+        "Every name is now W1KMOR: site, bot, loaders, keys and installers. Old WOKPROTECT keys still redeem.",
+        "The lion crest now watermarks the whole page background.",
+        "Fit pass: nothing spills out of its box on any screen size.",
+      ],
+    },
     {
       version: "1.17.1",
       label: "CONTRAST POLISH \u00b7 @everyone",
@@ -6711,15 +6734,15 @@ app.get("/updates", (req, res) => {
       label: "NEW CREST + SERVER \u00b7 @everyone",
       items: [
         "New lion crest logo across the site header, the login page, the favicon and the app icon.",
-        "The official Discord invite now points to the WOKMOR server (discord.gg/7XtVN63dZ8), site and bot both.",
-        "The Join Servers page now tracks the WOKMOR server's live member count.",
+        "The official Discord invite now points to the W1KMOR server (discord.gg/7XtVN63dZ8), site and bot both.",
+        "The Join Servers page now tracks the W1KMOR server's live member count.",
       ],
     },
     {
       version: "1.16.0",
-      label: "WOKPROTECT REBRAND \u00b7 @everyone",
+      label: "W1KMOR REBRAND \u00b7 @everyone",
       items: [
-        "The platform is now WOKPROTECT: new name across the site and the bot, with a text wordmark in the header.",
+        "The platform is now W1KMOR: new name across the site and the bot, with a text wordmark in the header.",
         "Every obfuscation engine is now named W1KMOR OBFUSCATOR (mode keys and behavior unchanged).",
         "Owner/admin defaults now point to the new owners; env vars still override.",
         "Whole-UI change: crimson-on-black console look with sharp edges, new display type (Anton) and Space Grotesk body text.",
@@ -6760,7 +6783,7 @@ app.get("/updates", (req, res) => {
       version: "1.11.0",
       label: "IPA INSTALLER \u00b7 @everyone",
       items: [
-        "New tool: the IPA Installer tab. Give it an IPA file and WOKPROTECT hosts it for you, stored in the site database so it survives redeploys.",
+        "New tool: the IPA Installer tab. Give it an IPA file and W1KMOR hosts it for you, stored in the site database so it survives redeploys.",
         "Every hosted IPA gets a Download button anyone can use.",
         "One-tap install on iPhone and iPad: an Install button opens Apple's own install prompt straight in Safari, built from the app's bundle ID and version.",
         "Each upload is scanned for the app's name, bundle ID and version out of the IPA's Info.plist so the install link is built correctly.",
@@ -6774,7 +6797,7 @@ app.get("/updates", (req, res) => {
       version: "1.9.1",
       label: "NO DISCORD REQUIRED \u00b7 @everyone",
       items: [
-        "The big one: you no longer have to be in the WOKPROTECT Discord server to use the site or the bot. Log in and run commands freely \u2014 joining stays an invitation, not a wall.",
+        "The big one: you no longer have to be in the W1KMOR Discord server to use the site or the bot. Log in and run commands freely \u2014 joining stays an invitation, not a wall.",
         "/keydrop now drops Script Access keys only. The Premium and Ultra Premium options are off the command; Premium and Ultra keys still exist everywhere else (the redeem page and the owner key commands).",
         "The Join Servers tab and the dashboard join banner stay, reworded as an invitation: they now say joining is optional and list what the server gets you (support, updates, key drops).",
         "The join status on the Join Servers tab still shows live from your Discord login.",
@@ -6787,11 +6810,11 @@ app.get("/updates", (req, res) => {
       label: "JOIN SERVERS \u00b7 @everyone",
       items: [
         "New in the app: the Join Servers tab is live in your workspace \u2014 one of the first things you see after logging in.",
-        "It shows the official WOKPROTECT Discord server with a live member count and online count, pulled fresh from Discord every time you open the tab.",
+        "It shows the official W1KMOR Discord server with a live member count and online count, pulled fresh from Discord every time you open the tab.",
         "One-tap join: not in the server yet? The page gives you the join button. Already in? You get a green Joined state and a note that the bot\u2019s full command set is unlocked for you.",
         "If your Discord login is older than the guilds check, the page says so and still hands you the join link; your next login verifies automatically.",
-        "Second card on the tab: invite the WOKPROTECT bot to your own server straight from the page.",
-        "Dashboard upgrade: if you\u2019re logged in but not in the WOKPROTECT server, a join banner sits at the top of your workspace until you join.",
+        "Second card on the tab: invite the W1KMOR bot to your own server straight from the page.",
+        "Dashboard upgrade: if you\u2019re logged in but not in the W1KMOR server, a join banner sits at the top of your workspace until you join.",
         "New public endpoint GET /api/discord/servers returns the live server name, member count and online count.",
         "Public APIs now report version 1.9.0.",
       ],
@@ -6800,8 +6823,8 @@ app.get("/updates", (req, res) => {
       version: "1.8.0",
       label: "REALLY BIG UPDATE \u00b7 @everyone",
       items: [
-        "The headline: WOKPROTECT Code is live \u2014 a brand-new AI code generator at /codegen. Describe what you need, get complete working code with Copy and Download buttons.",
-        "WOKPROTECT Code runs a chain of AI providers (Gemini, then OpenRouter free models, then Groq) and rotates automatically when one is busy or out of quota.",
+        "The headline: W1KMOR Code is live \u2014 a brand-new AI code generator at /codegen. Describe what you need, get complete working code with Copy and Download buttons.",
+        "W1KMOR Code runs a chain of AI providers (Gemini, then OpenRouter free models, then Groq) and rotates automatically when one is busy or out of quota.",
         "20 generations per minute per person, no login needed \u2014 open the page and type.",
         "Three new obfuscation engines land in the Protection Lab: Vortex Spiral, Eclipse Veil and Prism Cascade.",
         "Vortex Spiral: bytes wind into rings of 48, each ring spun by a hidden per-ring rotation, then sealed with an XOR key and additive drift keyed to each byte's original index.",
@@ -6837,7 +6860,7 @@ app.get("/updates", (req, res) => {
         "Every page rebuilt: the sidebar is gone on desktop — navigation is now a full-width top bar.",
         "New brutal-console design: hard edges, thick borders, offset block shadows, electric blue and cyan on near-black.",
         "Homepage: scrolling update ticker, rotated status stickers, bento feature grid and a horizontal 3-step flow.",
-        "Giant outlined WOKPROTECT wordmark in the footer.",
+        "Giant outlined W1KMOR wordmark in the footer.",
         "New type system: Archivo Black headlines, Space Mono labels.",
         "The three new engines from 1.5.0 stay live: Obsidian Vault, Nebula Split, Void Glass.",
       ],
@@ -6870,7 +6893,7 @@ app.get("/updates", (req, res) => {
       version: "1.3.3",
       label: "OLDER UPDATE · @everyone",
       items: [
-        "New engine: XKingmor — our strongest VM yet, with opcode numbers mixed per build and layered byte keys. Premium and Ultra only; Free sees it locked and cannot use it, even through the API.",
+        "New engine: W1KMOR — our strongest VM yet, with opcode numbers mixed per build and layered byte keys. Premium and Ultra only; Free sees it locked and cannot use it, even through the API.",
         "V11/V12 FPS drop fixed — heavy scripts went from about 12 seconds to about 1.2 seconds.",
         "New Style UI, fully in English, back to the purple, white, and black theme.",
         "Engine picker now lives inside Protect as well, with Macro selection next to the Obfuscator tab.",
@@ -6887,15 +6910,15 @@ app.get("/updates", (req, res) => {
   const body = `
 <main class="wrap">
   <section class="page-head">
-    <div class="badge free" style="margin-bottom:14px">WOKPROTECT · RELEASE NOTES</div>
-    <h1>WOKPROTECT <em>updates</em></h1>
-    <p>Release highlights for WOKPROTECT 1.7.0 and 1.6.0.</p>
+    <div class="badge free" style="margin-bottom:14px">W1KMOR · RELEASE NOTES</div>
+    <h1>W1KMOR <em>updates</em></h1>
+    <p>Release highlights for W1KMOR 1.7.0 and 1.6.0.</p>
   </section>
   <section style="padding:22px 0 72px">
     ${releases.map((release, index) => `
       <article class="workspace-panel update-card" aria-labelledby="release-${escapeHtml(release.version)}">
         <div class="panel-kicker">${escapeHtml(release.label)}</div>
-        <h2 id="release-${escapeHtml(release.version)}">WOKPROTECT ${escapeHtml(release.version)}</h2>
+        <h2 id="release-${escapeHtml(release.version)}">W1KMOR ${escapeHtml(release.version)}</h2>
         <ul class="update-list">
           ${release.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
         </ul>
@@ -6903,7 +6926,7 @@ app.get("/updates", (req, res) => {
   </section>
 
 </main>`;
-  res.send(page({ req, title: "WOKPROTECT Updates", active: "updates", body }));
+  res.send(page({ req, title: "W1KMOR Updates", active: "updates", body }));
 });
 
 app.get("/redeem", requireAuth, (req, res) => {
@@ -6919,14 +6942,14 @@ app.get("/redeem", requireAuth, (req, res) => {
   const body = `
 <main class="wrap center"><div class="card">
   <h1>Redeem Premium key</h1>
-  <p>Enter the key you received from WOKPROTECT staff. Duration is added to your account right away.</p>
+  <p>Enter the key you received from W1KMOR staff. Duration is added to your account right away.</p>
   <div class="kv">
     <div><span>Account</span><b>${escapeHtml(user.username)}</b></div>
     <div><span>Current plan</span><b>${escapeHtml(planRow)}</b></div>
     <div><span>Script slots</span><b>${scriptLimitFor(userId)}</b></div>
   </div>
   <div class="stack">
-    <input id="rk" class="mono" placeholder="WOKPROTECT-XXXXXX-XXXXXX-XXXXXX" autocomplete="off" spellcheck="false">
+    <input id="rk" class="mono" placeholder="W1KMOR-XXXXXX-XXXXXX-XXXXXX" autocomplete="off" spellcheck="false">
     <button class="btn btn-gold btn-block" id="rb" onclick="redeem()">Redeem key</button>
     
   </div>
@@ -7083,9 +7106,9 @@ app.get("/profile", requireAuth, async (req, res) => {
       <div class="profile-key-list">${licenseCards || `<div class="profile-empty">No script license keys are assigned to this Discord account.</div>`}</div>
     </section>
   </main>`;
-  const script = `window.WOKPROTECT_PROFILE_CSRF=${JSON.stringify(csrfToken)};var profileScript=document.createElement('script');profileScript.src='/profile.js';document.body.appendChild(profileScript);`;
+  const script = `window.W1KMOR_PROFILE_CSRF=${JSON.stringify(csrfToken)};var profileScript=document.createElement('script');profileScript.src='/profile.js';document.body.appendChild(profileScript);`;
   res.set("Cache-Control", "no-store, private");
-  res.send(page({ req, title: "WOKPROTECT — Profile", active: "profile", body, script, workspace: true }));
+  res.send(page({ req, title: "W1KMOR — Profile", active: "profile", body, script, workspace: true }));
 });
 
 app.get("/api/profile/premium-keys/:fingerprint/reveal", requireAuth, (req, res) => {
@@ -7228,7 +7251,7 @@ function renderAnalysis(data, copilotText){
   var a=data.analysis||data; var fs=a.findings||[];
   var rows=fs.length?fs.map(function(f){return '<div style="padding:11px 0;border-bottom:1px solid var(--line)"><b style="color:'+(f.severity==='warning'?'var(--gold)':f.severity==='error'?'var(--bad)':'var(--cyan)')+'">'+f.severity.toUpperCase()+' · '+f.title+'</b><div style="color:var(--mute);font-size:13px;margin-top:3px">'+f.detail+'</div>'+(f.fix?'<div style="color:var(--ink);font-size:12px;margin-top:4px">Next: '+f.fix+'</div>':'')+'</div>';}).join(''):'<div style="color:var(--ok)">No high-risk patterns detected.</div>';
   panel.style.display='block';
-  panel.innerHTML='<div class="panel-kicker">WOKPROTECT / ANALYSIS</div><h3 style="margin:0 0 5px">Protection score '+a.score+'/100 · Grade '+a.grade+'</h3><p class="panel-copy">'+a.summary+'</p>'+(copilotText?'<div style="margin-top:14px;padding:13px;border:1px solid rgba(210,173,99,.25);border-radius:12px;background:rgba(210,173,99,.06)"><b>Lua Copilot</b><div style="color:var(--mute);font-size:13px;margin-top:5px;white-space:pre-wrap">'+copilotText+'</div></div>':'')+'<div style="margin-top:14px">'+rows+'</div>';
+  panel.innerHTML='<div class="panel-kicker">W1KMOR / ANALYSIS</div><h3 style="margin:0 0 5px">Protection score '+a.score+'/100 · Grade '+a.grade+'</h3><p class="panel-copy">'+a.summary+'</p>'+(copilotText?'<div style="margin-top:14px;padding:13px;border:1px solid rgba(210,173,99,.25);border-radius:12px;background:rgba(210,173,99,.06)"><b>Lua Copilot</b><div style="color:var(--mute);font-size:13px;margin-top:5px;white-space:pre-wrap">'+copilotText+'</div></div>':'')+'<div style="margin-top:14px">'+rows+'</div>';
 }
 async function analyzeLua(){
   var source=$('obfSource').value; if(!source.trim()){toast('Add Lua source first','err');return;}
@@ -7400,17 +7423,17 @@ app.get("/joinservers", requireAuth, (req, res) => {
       <div>
         <div class="panel-kicker">COMMUNITY / SERVERS</div>
         <h1>Join Servers<span style="color:#a991ff">.</span></h1>
-        <p>The servers WOKPROTECT runs on. Joining the official server is optional \u2014 it\u2019s where support, updates and key drops land. Add the bot to your own server to protect and sell your scripts.</p>
+        <p>The servers W1KMOR runs on. Joining the official server is optional \u2014 it\u2019s where support, updates and key drops land. Add the bot to your own server to protect and sell your scripts.</p>
       </div>
     </header>
     <section class="stats" aria-label="Server status">
-      <div class="stat"><b id="jsMembers">\u2014</b><span>Members in the WOKPROTECT server</span></div>
+      <div class="stat"><b id="jsMembers">\u2014</b><span>Members in the W1KMOR server</span></div>
       <div class="stat"><b id="jsPresence">\u2014</b><span>Online right now</span></div>
       <div class="stat"><b>${statusText}</b><span>Your status</span></div>
     </section>
     <section class="v3-band" style="margin-top:18px">
       <div>
-        <h2 id="jsName">WOKPROTECT Discord server</h2>
+        <h2 id="jsName">W1KMOR Discord server</h2>
         <p>${statusDesc}</p>
       </div>
       ${joined
@@ -7419,7 +7442,7 @@ app.get("/joinservers", requireAuth, (req, res) => {
     </section>
     <section class="v3-band" style="margin-top:18px">
       <div>
-        <h2>Run WOKPROTECT in your own server</h2>
+        <h2>Run W1KMOR in your own server</h2>
         <p>Invite the bot, run /setuppanel and sell your scripts with keys, HWID locks and Discord delivery.</p>
       </div>
       <a class="btn btn-ghost" href="${botInviteUrl(DISCORD_CLIENT_ID)}" target="_blank" rel="noopener">Invite the bot</a>
@@ -7427,7 +7450,7 @@ app.get("/joinservers", requireAuth, (req, res) => {
   </main>`;
   const script = `fetch('/api/discord/servers').then(function(r){return r.json()}).then(function(d){ if(!d||!d.ok) return; var el=document.getElementById('jsMembers'); if(el&&typeof d.members==='number') el.textContent=d.members.toLocaleString(); var pv=document.getElementById('jsPresence'); if(pv&&typeof d.presence==='number') pv.textContent=d.presence.toLocaleString(); var nm=document.getElementById('jsName'); if(nm&&d.name) nm.textContent=d.name; }).catch(function(){});`;
   res.set("Cache-Control", "no-store, private");
-  res.send(page({ req, title: "WOKPROTECT — Join Servers", active: "joinservers", body, script, workspace: true }));
+  res.send(page({ req, title: "W1KMOR — Join Servers", active: "joinservers", body, script, workspace: true }));
 });
 
 app.get("/dashboard", requireAuth, (req, res) => {
@@ -7497,7 +7520,7 @@ app.get("/dashboard", requireAuth, (req, res) => {
 
 ${joinNeeded ? `
   <section class="v3-band" style="margin-top:16px">
-    <div><h2>Join the WOKPROTECT server</h2><p>Joining is optional now: the site and the bot work without it. The official server gets you support, updates and key drops. You can open it any time from the Join Servers tab.</p></div>
+    <div><h2>Join the W1KMOR server</h2><p>Joining is optional now: the site and the bot work without it. The official server gets you support, updates and key drops. You can open it any time from the Join Servers tab.</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn btn-gold" href="${DISCORD_INVITE}" target="_blank" rel="noopener">Join now</a>
       <a class="btn btn-ghost" href="/joinservers">Join Servers</a>
@@ -8435,7 +8458,7 @@ document.getElementById('uiCopy').addEventListener('click',function(){
 });
 render();
 `;
-  res.send(page({ req, title: "WOKPROTECT — Diagnostics", active: "diag", body, script }));
+  res.send(page({ req, title: "W1KMOR — Diagnostics", active: "diag", body, script }));
 });
 
 // ==================== FREE TAB (quick upload, time-limited, no key) ====================
@@ -8667,7 +8690,7 @@ async function loadFreeList(){
 }
 loadFreeList();
 `;
-  res.send(page({ req, title: "WOKPROTECT — Free", active: "free", body, script, workspace: true }));
+  res.send(page({ req, title: "W1KMOR — Free", active: "free", body, script, workspace: true }));
 });
 
 // ==================== OWNER BOT SERVERS ====================
@@ -8712,7 +8735,7 @@ app.get("/admin/servers", isAdmin, (req, res) => {
     <div class="workspace-panel page-head">
       <div class="panel-kicker">OWNER TOOL / BOT SERVERS</div>
       <h1>Bot servers</h1>
-      <p>See which Discord servers each WOKPROTECT bot is in. This area is restricted to owner accounts.</p>
+      <p>See which Discord servers each W1KMOR bot is in. This area is restricted to owner accounts.</p>
     </div>
     <style>
       .srv-list{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -8880,7 +8903,7 @@ async function codeViaOpenRouter(prompt, sys) {
       const r = await axios.post(
         "https://openrouter.ai/api/v1/chat/completions",
         { model, messages: [{ role: "system", content: sys }, { role: "user", content: prompt }], max_tokens: 8192, temperature: 0.2 },
-        { headers: { Authorization: "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "HTTP-Referer": "https://w1kmor.up.railway.app", "X-Title": "WOKPROTECT Code" }, timeout: CODE_TIMEOUT_MS }
+        { headers: { Authorization: "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "HTTP-Referer": "https://w1kmor.up.railway.app", "X-Title": "W1KMOR Code" }, timeout: CODE_TIMEOUT_MS }
       );
       const text = codeExtractText(r.data);
       if (text) return { code: codeStripFences(text), provider: "openrouter", model };
@@ -8932,7 +8955,7 @@ app.post("/api/ai/code", async (req, res) => {
     if (prompt.length > 8000) return res.status(400).json({ ok: false, error: "too_long", message: "Prompt too long (8000 character limit)." });
 
     const sys = [
-      "You are WOKPROTECT Code, an expert code generator.",
+      "You are W1KMOR Code, an expert code generator.",
       "Write complete, working code for the user's request.",
       "Return ONLY the code itself: no explanations, no markdown code fences, no prose before or after.",
       "If a comment header helps, write it as a comment in the code itself.",
@@ -8966,7 +8989,7 @@ app.post("/api/ai/code", async (req, res) => {
 app.get("/codegen", (req, res) => {
   res.send(page({
     req,
-    title: "Code Generator \u2014 WOKPROTECT",
+    title: "Code Generator \u2014 W1KMOR",
     active: "",
     body: `
     <style>
@@ -8988,7 +9011,7 @@ app.get("/codegen", (req, res) => {
     </style>
     <main class="wrap">
       <section class="cg">
-        <div class="cg-kicker">WOKPROTECT CODE</div>
+        <div class="cg-kicker">W1KMOR CODE</div>
         <h1 class="cg-h1">Code generator</h1>
         <p class="cg-lead">Describe what you need. A chain of AI providers writes the full code and rotates automatically when one is busy.</p>
         <div class="cg-card">
@@ -9166,7 +9189,7 @@ app.post("/api/gui/analyze", async (req, res) => {
               temperature: 0.2,
               max_tokens: 8192,
             },
-            { headers: { Authorization: "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "X-Title": "WOKPROTECT GUI Recreator" }, timeout: 90000 }
+            { headers: { Authorization: "Bearer " + OPENROUTER_API_KEY, "Content-Type": "application/json", "X-Title": "W1KMOR GUI Recreator" }, timeout: 90000 }
           );
           try {
             ai = await orCall(OPENROUTER_MODEL);
@@ -9266,7 +9289,7 @@ app.post("/api/gui/analyze", async (req, res) => {
 async function startServer() {
   // Listen first so Railway does not show 502 while DB is connecting
   app.listen(PORT, () => {
-    console.log(`WOKPROTECT running on port ${PORT}`);
+    console.log(`W1KMOR running on port ${PORT}`);
     console.log(`API_SECRET loaded: ${API_SECRET ? "yes (" + API_SECRET.length + " chars)" : "NO"}`);
     console.log(`Premium price: ${PREMIUM_PRICE_IDR} / ${PREMIUM_PRICE_USD}`);
     console.log(`Script limits: free ${SCRIPT_LIMIT.free}, premium ${SCRIPT_LIMIT.premium}`);
