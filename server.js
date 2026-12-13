@@ -4701,7 +4701,7 @@ input:focus,textarea:focus,select:focus{border-color:#8d95a2!important;box-shado
 /* hero: centered, quiet, chrome gradient accent */
 main.hm .v3-hero{grid-template-columns:1fr!important;text-align:center!important;padding-top:76px!important}
 main.hm .v3-hero .hm-title{font-size:clamp(42px,6.6vw,92px)!important;line-height:1.02!important}
-.hm-title em,.hm-h2 em,.hero h1 em,.db-hero h1 em,.page-head h1 em,.login-hero h1 em{background:linear-gradient(115deg,#2e353b 0%,#7d8590 42%,#b9c0c9 62%,#5f6871 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:none!important;font-style:normal!important}
+.hm-title em,.hm-h2 em,.hero h1 em,.db-hero h1 em,.page-head h1 em,.login-hero h1 em{background:linear-gradient(115deg,#2e353b 0%,#7d8590 42%,#8b929b 62%,#5f6871 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:none!important;font-style:normal!important}
 main.hm .v3-hero .hm-kicker,.db-hero .db-kicker{color:#5a5044!important;letter-spacing:.35em!important;background:none!important;border:0!important;border-radius:999px!important;font-size:11px!important;font-weight:600!important}
 main.hm .v3-hero .hm-lead{margin:18px auto 0!important;max-width:560px!important;color:#5a5044!important;font-size:15px!important}
 main.hm .v3-hero .hm-cta{justify-content:center!important;flex-wrap:wrap!important}
@@ -4864,6 +4864,7 @@ ${noSide ? "" : `<aside class="side" id="navLinks">
     ${link("/dashboard", "Workspace", "dashboard")}
     ${user ? link("/profile", "Profile", "profile") : ""}
     ${link("/obf", "Protection lab", "obf")}
+    ${link("/engines", "Engines", "engines")}
     ${user ? link("/free", "Free", "free") : ""}
     ${link("/updates", "W1KMOR Updates", "updates")}
     ${isAdminUser ? `<div class="side-sep"></div>${link("/admin/sources", "Player Source", "sources")}${link("/admin/servers", "Bot Servers", "servers")}${link("/admin/payments", "Payments", "payments")}${link("/admin/dashboard", "Admin", "admin")}` : ""}
