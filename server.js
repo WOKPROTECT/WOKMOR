@@ -1289,92 +1289,92 @@ function scrambleBuffer(buf, key, seed) {
 const OBF_MODES = {
   vortex: {
     id: "vortex",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.1",
     desc: "Bytes wind into rings of 48; every ring is spun by a hidden per-ring rotation, then sealed with an XOR key and additive drift keyed to each byte's original index. Portable Lua 5.1.",
   },
   eclipse: {
     id: "eclipse",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.2",
     desc: "Every real byte hides on the even lane between random decoy bytes; the loader reads only the even lane under an XOR key and rolling additive drift. Portable Lua 5.1, larger output.",
   },
   prism: {
     id: "prism",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.3",
     desc: "Every byte is bit-rotated by a hidden amount from a 32-byte key, then XOR-masked with a second key lane. Pure arithmetic, no bit library. Portable Lua 5.1.",
   },
   onyx: {
     id: "onyx",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.4",
     desc: "Byte-permutation lattice: every byte passes a shuffled substitution box that rotates per block, over a split dual-cipher stream. Portable Lua 5.1.",
   },
   helix: {
     id: "helix",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.5",
     desc: "Helical byte winding: each block is wound on a hidden stride, then sealed with a rolling XOR keystream and additive drift. Portable Lua 5.1.",
   },
   quasar: {
     id: "quasar",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.6",
     desc: "Four alternating affine ciphers drift across the script while random decoy streams pad both ends. Portable Lua 5.1.",
   },
   ironshroud: {
     id: "ironshroud",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.7",
     desc: "Every 64-byte block carries its own XOR key under a multiplicative-rolling additive cipher, padded with random decoy bytes. A raw dump reads as junk. Portable Lua 5.1.",
   },
   phantom: {
     id: "phantom",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.8",
     desc: "Chained cipher stream: each byte locks to the byte before it with a rolling key, then the chunks ship shuffled. Cut one link and the chain collapses. Portable Lua 5.1.",
   },
   lubmour: {
     id: "lubmour",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.9",
     desc: "Balanced: up to 2 randomized loader passes; Fortress: up to 3. Extra passes stop at 2 MiB intermediate or 12 MiB final output. Requires loadstring/load; larger output and slower startup are expected.",
   },
   kingmor: {
     id: "kingmor",
-    name: "W1KMOR OBFUSCATOR · one pass",
+    name: "W1KMOR 15.10",
     desc: "Existing single-pass randomized loader and layered byte transform; requires loadstring/load in the target runtime.",
   },
   light: {
     id: "light",
-    name: "W1KMOR OBFUSCATOR · max compatibility",
+    name: "W1KMOR 15.11",
     desc: "Minimal XOR + base64 — max compatibility, Lua 5.1 / Luau / all executors",
   },
   luau51: {
     id: "luau51",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.12",
     desc: "Portable Lua 5.1 & Luau safe — no getfenv, no bit32, stable on Roblox",
   },
   strong: {
     id: "strong",
-    name: "W1KMOR OBFUSCATOR · legacy two-pass",
+    name: "W1KMOR 15.13",
     desc: "Existing two-pass wrapper for smaller payloads; large payloads fall back to one pass.",
   },
   arithmetic: {
     id: "arithmetic",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.14",
     desc: "Single-stream reversible affine byte mapping with Base64; portable Lua 5.1 and compact output.",
   },
   segmented: {
     id: "segmented",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.15",
     desc: "Independent per-chunk arithmetic mapping with randomized block order; portable Lua 5.1, larger wrapper.",
   },
   obsidian: {
     id: "obsidian",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.16",
     desc: "Dual-layer seal: fixed-key XOR table under a rolling additive cipher, chunked base64 shell. Portable Lua 5.1, fast startup.",
   },
   nebula: {
     id: "nebula",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.17",
     desc: "Splits the script into random-size shards, each sealed with its own cipher (additive or multiplicative) in shuffled order. No two builds alike.",
   },
   voidglass: {
     id: "voidglass",
-    name: "W1KMOR OBFUSCATOR",
+    name: "W1KMOR 15.18",
     desc: "Numeric byte vault with randomized decoy cells interleaved between real bytes and shuffled slots; the loader walks the index map. Portable Lua 5.1, larger output.",
   },
 };
@@ -4451,6 +4451,32 @@ input,select,textarea,pre{border-radius:16px!important}
 .menu button:hover,.dots:hover{background:rgba(92,74,52,.08)!important;color:#2e2820!important;border-color:rgba(92,74,52,.2)!important}
 .foot{border-top:1px solid rgba(92,74,52,.14)!important;background:transparent!important}
 
+
+/* ==== chrome & beige: red purge addendum ==== */
+:root{--bad:#a3543e;--acc:#5d6470;--acc2:#8d95a2}
+a{color:#4c4436!important}a:hover{color:#2e2820!important}
+::-webkit-scrollbar-track{background:#f0e8d7!important}
+::-webkit-scrollbar-thumb{background:#b6bdc8!important;border-radius:999px!important}
+.wordmark b,.login-wordmark b{color:#8d95a2!important}
+.hero h1 em{background:linear-gradient(135deg,#5d6470 0%,#22262c 55%,#8d95a2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:none!important}
+.hero .badge{border:1px solid rgba(92,74,52,.3)!important;background:rgba(255,255,255,.7)!important;color:#2e2820!important}
+.term-bar{background:#1d1710!important;border-bottom:1px solid rgba(92,74,52,.3)!important}
+.term-bar s{background:#5d5245!important;border-radius:999px!important}
+.btn-ghost{background:rgba(255,255,255,.72)!important;color:#2e2820!important;border:1px solid rgba(92,74,52,.2)!important;box-shadow:0 4px 14px rgba(92,74,52,.08)!important}
+.btn-ghost:hover{background:rgba(92,74,52,.08)!important;color:#2e2820!important;border-color:rgba(92,74,52,.35)!important}
+.v3-strip b{color:#4c4436!important;text-shadow:none!important}
+.v3-strip small,.v3-strip span{color:#7d6f5d!important}
+.workspace-side-title{color:#7d6f5d!important;border-color:rgba(92,74,52,.2)!important}
+.badge.free,.side-user .badge.free{color:#7d6f5d!important;border:1px solid rgba(92,74,52,.2)!important;background:rgba(255,255,255,.6)!important}
+.meter{background:rgba(92,74,52,.08)!important;border:1px solid rgba(92,74,52,.2)!important;border-radius:999px!important}
+.alert,.alert.gold{border:1px solid rgba(92,74,52,.25)!important;background:#faf5e9!important;color:#2e2820!important;border-radius:16px!important}
+.toast.err{border-color:#a3543e!important}
+.menu .del{color:#a3543e!important}
+.plan li.no::before{color:#a3543e!important}
+.foot-in:after{-webkit-text-stroke:2px rgba(92,74,52,.4)!important}
+.engine-card h3{color:#2e2820!important}
+input,textarea,select{background:#fffdf6!important;border:1px solid rgba(92,74,52,.2)!important;color:#2e2820!important;border-radius:14px!important;box-shadow:none!important}
+input:focus,textarea:focus,select:focus{border-color:#8d95a2!important;box-shadow:0 0 0 3px rgba(141,149,162,.2)!important;outline:none!important}
 `;
 
 const SHARED_JS = `
@@ -6495,7 +6521,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/engines", (req, res) => {
   res.json({
-    version: "1.16.3",
+    version: "1.16.4",
     count: Object.keys(OBF_MODES).length,
     engines: Object.values(OBF_MODES).map((m) => ({ id: m.id, name: m.name, desc: m.desc })),
   });
@@ -6521,6 +6547,14 @@ app.get("/api/status", (req, res) => {
 
 app.get("/updates", (req, res) => {
   const releases = [
+    {
+      version: "1.16.4",
+      label: "RED PURGED + ENGINE NUMBERS \u00b7 @everyone",
+      items: [
+        "The last red accents are gone: links, buttons, badges, scrollbars and the footer wordmark are chrome and beige now.",
+        "All obfuscation engines are numbered: W1KMOR 15.1 through 15.18.",
+      ],
+    },
     {
       version: "1.16.3",
       label: "CHROME & BEIGE SKIN \u00b7 @everyone",
