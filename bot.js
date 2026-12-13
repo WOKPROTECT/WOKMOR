@@ -1222,6 +1222,8 @@ const commands = [
   new SlashCommandBuilder()
     .setName("websitehelp")
     .setDescription("Show the website upload and whitelist setup steps"),
+  new SlashCommandBuilder().setName("engines").setDescription("List every W1KMOR obfuscation engine"),
+  new SlashCommandBuilder().setName("randomengine").setDescription("Roll a random W1KMOR engine with details"),
   new SlashCommandBuilder().setName("mypanels").setDescription("Check your website panel usage and remaining limit"),
   new SlashCommandBuilder()
     .setName("massgenkey")
@@ -2729,6 +2731,33 @@ ${sharedLoader}
           components: [row],
           ephemeral: true
         }).catch(() => {});
+      }
+
+      if (commandName === "engines") {
+        let engines = [];
+        try {
+          const res = await axios.get(`${CONFIG.apiBase}/api/engines`, { timeout: 8000 });
+          engines = Array.isArray(res.data && res.data.engines) ? res.data.engines : [];
+        } catch (e) { engines = []; }
+        if (!engines.length) {
+          return interaction.reply({ content: "\u274c Couldn't fetch the engine list right now. Try again shortly.", ephemeral: true }).catch(() => {});
+        }
+        const lines = engines.map((e) => `\u2022 **${e.name}** (${e.id})`).join("\n");
+        const extra = "\n\nRun /randomengine for a random pick with details. All engines are free in the Protection Lab on the website.";
+        return interaction.reply({ content: `**W1KMOR engines (${engines.length}) \u2014 all free:**\n${lines}${extra}`.slice(0, 1990), ephemeral: true }).catch(() => {});
+      }
+
+      if (commandName === "randomengine") {
+        let engines = [];
+        try {
+          const res = await axios.get(`${CONFIG.apiBase}/api/engines`, { timeout: 8000 });
+          engines = Array.isArray(res.data && res.data.engines) ? res.data.engines : [];
+        } catch (e) { engines = []; }
+        if (!engines.length) {
+          return interaction.reply({ content: "\u274c Couldn't fetch the engine list right now. Try again shortly.", ephemeral: true }).catch(() => {});
+        }
+        const pick = engines[Math.floor(Math.random() * engines.length)];
+        return interaction.reply({ content: `\uD83C\uDFB2 **${pick.name}** (${pick.id})\n${pick.desc || ""}\n\nAll engines are free in the Protection Lab on the website.`.slice(0, 1990), ephemeral: true }).catch(() => {});
       }
 
       if (commandName === "setwhitelistchannel") {
